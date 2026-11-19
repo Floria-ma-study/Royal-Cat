@@ -150,33 +150,12 @@
         /* 5. 八角形 */
         .win-octagon { clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); }
         /* 6. 扇形 */
-        .win-fan { border-radius: 150px 150px 14px 14px; }
-
-        .win-frame {
-            padding: 4px;
-            background-color: var(--border-color);
-            transition: transform 0.35s ease;
-        }
-        .win-frame:hover {
-            transform: scale(1.03);
-        }
-
-        /* 頁面滾動淡入動畫 */
-        .fade-in-section {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
-        }
-        .fade-in-section.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        /* 匯出 PDF 專用列印樣式：僅印出一頁式貓皇龍體報告 */
+        /* 匯出 PDF 專用列印樣式：以一頁的形式乾淨印出貓皇龍體報告 */
         @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
             body * {
                 visibility: hidden !important;
             }
@@ -189,22 +168,43 @@
                 left: 0 !important;
                 top: 0 !important;
                 width: 100% !important;
+                max-height: 277mm !important;
+                overflow: hidden !important;
                 background: #FFFFFF !important;
                 color: #000000 !important;
                 border: 1.5px solid #333333 !important;
                 box-shadow: none !important;
-                padding: 20px !important;
+                padding: 12px 16px !important;
                 margin: 0 !important;
+                font-size: 11px !important;
+                line-height: 1.4 !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            #one-page-report-summary .grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+            }
+            #one-page-report-summary .grid > div {
+                padding: 8px 10px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
             }
         }
 
-        /* 日期和時間格式靠左對齊 */
+        /* 日期和時間格式靠左對齊，外框長度再小10% */
         input[type="date"],
         input[type="time"],
         input[type="week"] {
             text-align: left !important;
             justify-content: flex-start !important;
             display: block;
+            width: 90% !important;
+            max-width: 90% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+            -webkit-appearance: none;
         }
         input[type="date"]::-webkit-date-and-time-value,
         input[type="time"]::-webkit-date-and-time-value,
@@ -1689,14 +1689,14 @@
                     <label class="block text-sm font-bold theme-text-accent">${v.label}${v.note}</label>
                     <input type="text" id="${v.id}-brand" placeholder="${v.note ? '請填廠牌及是否為無佐劑' : '請填寫疫苗廠牌'}"
                            class="w-full px-3 py-2 rounded-lg border theme-border bg-black/5 text-sm">
-                    <div class="grid grid-cols-2 gap-2">
+                    <div class="grid grid-cols-1 gap-2.5">
                         <div>
                             <label class="block text-xs font-bold mb-1">預定施打日期</label>
-                            <input type="date" id="${v.id}-plan" class="w-full px-2.5 py-1.5 rounded-lg border theme-border bg-white text-xs sm:text-sm text-left">
+                            <input type="date" id="${v.id}-plan" class="px-2.5 py-1.5 rounded-lg border theme-border bg-white text-xs sm:text-sm text-left">
                         </div>
                         <div>
                             <label class="block text-xs font-bold mb-1">施打日期</label>
-                            <input type="date" id="${v.id}-actual" class="w-full px-2.5 py-1.5 rounded-lg border theme-border bg-white text-xs sm:text-sm text-left">
+                            <input type="date" id="${v.id}-actual" class="px-2.5 py-1.5 rounded-lg border theme-border bg-white text-xs sm:text-sm text-left">
                         </div>
                     </div>
                 </div>
@@ -2600,7 +2600,7 @@
 - 台灣腎貓協會 (https://www.kdcat.org.tw/kdincats)`;
 
             try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(activeKey)}`;
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(activeKey)}`;
                 const response = await fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
