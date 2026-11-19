@@ -175,6 +175,29 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+        /* 匯出 PDF 專用列印樣式：僅印出一頁式貓皇龍體報告 */
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            #one-page-report-summary,
+            #one-page-report-summary * {
+                visibility: visible !important;
+            }
+            #one-page-report-summary {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                background: #FFFFFF !important;
+                color: #000000 !important;
+                border: 1.5px solid #333333 !important;
+                box-shadow: none !important;
+                padding: 20px !important;
+                margin: 0 !important;
+            }
+        }
+
         /* 日期和時間格式靠左對齊 */
         input[type="date"],
         input[type="time"],
@@ -1184,23 +1207,14 @@
                     </div>
                 </div>
 
-                <!-- 權威參考文獻清單展示 -->
-                <div class="p-5 rounded-2xl bg-black/5 border theme-border space-y-2">
-                    <h2 class="text-base sm:text-lg font-bold theme-text-accent">📚 微臣參詳之權威獸醫照護文獻庫</h2>
-                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
-                        <li>• <a href="https://wsava.org/wp-content/uploads/2020/01/Global-Nutritional-Assesment-Guidelines-Chinese.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">WSAVA營養評估準則</a></li>
-                        <li>• <a href="https://wsava.org/wp-content/uploads/2024/05/Chinese-Ver-2024-Vaccination-Guideline-for-Dogs-Cats.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">WSAVA貓咪疫苗指南</a></li>
-                        <li>• <a href="https://wsava.org/wp-content/uploads/2023/02/Reduced_Chinese_Simplified_2022%E5%B9%B4WSAVA%E7%96%BC%E7%97%9B%E8%AF%86%E5%88%AB%E3%80%81%E8%AF%84%E4%BC%B0%E5%92%8C%E6%B2%BB%E7%96%97%E6%8C%87%E5%8D%97.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">WSAVA疼痛識別評估和治療指南</a></li>
-                        <li>• <a href="https://www.royalcanin.com/tw/cats" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">法國皇家 Royal Canin</a></li>
-                        <li>• <a href="https://emilyntu.com/post/category/blog/cat-parenting-101/" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">獸醫Emily 新手養貓照護</a></li>
-                        <li>• <a href="https://emilyntu.com/post/category/blog/senior-cat-care/" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">獸醫Emily 中高齡貓咪照護</a></li>
-                        <li>• <a href="https://www.kdcat.org.tw/kdincats" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">台灣腎貓協會</a></li>
-                    </ul>
-                </div>
-
                 <!-- AI貓咪身體報告資料生成觸發區 -->
                 <div class="space-y-5">
-                    <h2 class="text-xl font-bold theme-text-accent">📜 一頁式貓咪身體報告</h2>
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h2 class="text-xl font-bold theme-text-accent">📜 一頁式貓咪身體報告</h2>
+                        <button type="button" onclick="exportReportToPDF()" class="btn-imperial px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-sm flex items-center gap-1.5">
+                            <span>📄 匯出 PDF 檔</span>
+                        </button>
+                    </div>
 
                     <!-- 使用者自行勾選要納入一頁式貓皇龍體報告的頁面資料 -->
                     <div class="p-4 rounded-2xl bg-black/5 border theme-border space-y-3">
@@ -1218,11 +1232,11 @@
                             </label>
                             <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border theme-border cursor-pointer hover:bg-amber-50">
                                 <input type="checkbox" class="report-sec-cb rounded" value="diet" checked>
-                                <span>🥣 御膳日誌（僅抓近兩週）</span>
+                                <span>🥣 御膳日誌（僅可提供最近兩週資料）</span>
                             </label>
                             <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border theme-border cursor-pointer hover:bg-amber-50">
                                 <input type="checkbox" class="report-sec-cb rounded" value="health" checked>
-                                <span>🩺 龍體日誌（僅抓近兩週）</span>
+                                <span>🩺 龍體日誌（僅可提供最近兩週資料）</span>
                             </label>
                             <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border theme-border cursor-pointer hover:bg-amber-50">
                                 <input type="checkbox" class="report-sec-cb rounded" value="allergy" checked>
@@ -2419,6 +2433,20 @@
         function toggleAllReportSections(checked) {
             document.querySelectorAll('.report-sec-cb').forEach(cb => { cb.checked = checked; });
             renderOnePageSummary();
+        }
+
+        // 匯出「一頁式貓皇龍體報告」為 PDF 檔
+        function exportReportToPDF() {
+            const selected = getSelectedReportSections();
+            if (!selected.length) {
+                showToast('請先勾選至少一項要納入報告的卷宗資料！', 'error');
+                return;
+            }
+            const origTitle = document.title;
+            const catName = appState.profile?.name ? `_${appState.profile.name}` : '';
+            document.title = `貓皇起居注_龍體報告${catName}_${new Date().toISOString().split('T')[0]}`;
+            window.print();
+            document.title = origTitle;
         }
 
         // 渲染第七頁：一頁式貓咪身體報告（依據使用者勾選項目動態組合）
