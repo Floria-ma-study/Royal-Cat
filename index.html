@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>貓皇起居注 - 貓咪日常與照護管理系統｜古風簡潔的健康紀錄專家</title>
+    <meta name="description" content="「貓皇起居注」為東方古典宮廷美學，提供貓皇御容、御膳日誌、龍體日誌、貓皇過敏、驅蟲疫苗、診視報告管理與AI微臣諫言，全方位守護貓皇健康。">
+    <meta name="keywords" content="貓皇起居注, 貓咪健康紀錄, 御膳日誌, 龍體日誌, 貓皇過敏, 貓咪疫苗, BCS, MCS">
+
+    <!-- Content Security Policy (資安防護：允許內聯樣式腳本、Google Fonts、Tailwind、Chart.js 與 Gemini API) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://img.ai365.fans https://placehold.co; connect-src 'self' https://generativelanguage.googleapis.com;">
+
+    <!-- Google Fonts: 全站楷書字體 (LXGW WenKai TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Chart.js (用於御膳雙儀表板) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'kai': ['"LXGW WenKai TC"', '"標楷體"', '"DFKai-SB"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== 四象色系配置 (不顯示主色和輔色名稱) ==================== */
+        :root, [data-theme="qinglong"] {
+            --bg-primary: #88ABDA;
+            --accent-1: #6F94CD;
+            --accent-2: #5976BA;
+            --accent-3: #2E59A7;
+            --text-main: #0F172A;
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --border-color: #2E59A7;
+        }
+
+        [data-theme="zhuque"] {
+            --bg-primary: #EFC4CE;
+            --accent-1: #CE8892;
+            --accent-2: #C35C6A;
+            --accent-3: #B04552;
+            --text-main: #2D1115;
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --border-color: #B04552;
+        }
+
+        [data-theme="baihu"] {
+            --bg-primary: #F5F2E9;
+            --accent-1: #2EDFA3;
+            --accent-2: #DFD6B8;
+            --accent-3: #D5C8A0;
+            --text-main: #292524;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --border-color: #9A8B68;
+        }
+
+        [data-theme="xuanwu"] {
+            --bg-primary: #7D929F;
+            --accent-1: #576470;
+            --accent-2: #3C4654;
+            --accent-3: #151D29;
+            --text-main: #0F172A;
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --border-color: #151D29;
+        }
+
+        /* 全站統一楷書字體與自然古風留白 */
+        * {
+            font-family: 'LXGW WenKai TC', '標楷體', 'DFKai-SB', serif !important;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        .theme-bg-primary { background-color: var(--bg-primary); }
+        .theme-bg-accent-1 { background-color: var(--accent-1); }
+        .theme-bg-accent-2 { background-color: var(--accent-2); }
+        .theme-bg-accent-3 { background-color: var(--accent-3); }
+        .theme-text-accent { color: var(--accent-3); }
+        [data-theme="baihu"] .theme-text-accent { color: #5C4F32; }
+        .theme-border { border-color: var(--border-color); }
+
+        .theme-card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 按鈕平滑 Hover 變色效果 */
+        .btn-imperial {
+            background-color: var(--accent-3);
+            color: #FFFFFF;
+            border: 1.5px solid var(--accent-2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        [data-theme="baihu"] .btn-imperial {
+            background-color: #2EDFA3;
+            color: #1C1917;
+            border-color: #1FB883;
+        }
+        .btn-imperial:hover:not(:disabled) {
+            background-color: var(--accent-2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+        }
+        [data-theme="baihu"] .btn-imperial:hover:not(:disabled) {
+            background-color: #25C48E;
+        }
+        .btn-imperial:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-sub-imperial {
+            background-color: var(--accent-1);
+            color: #FFFFFF;
+            transition: all 0.3s ease;
+        }
+        [data-theme="baihu"] .btn-sub-imperial {
+            background-color: #DFD6B8;
+            color: #292524;
+        }
+        .btn-sub-imperial:hover {
+            background-color: var(--accent-2);
+            transform: translateY(-1px);
+        }
+
+        /* ==================== 古風六種幾何窗框 ==================== */
+        /* 1. 正方形 */
+        .win-square { border-radius: 10px; aspect-ratio: 1 / 1; }
+        /* 2. 長方形 */
+        .win-rect { border-radius: 14px; }
+        /* 3. 圓形 */
+        .win-circle { border-radius: 50%; aspect-ratio: 1 / 1; }
+        /* 4. 六角形 */
+        .win-hexagon { clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); }
+        /* 5. 八角形 */
+        .win-octagon { clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); }
+        /* 6. 扇形 */
+        .win-fan { border-radius: 150px 150px 14px 14px; }
+
+        .win-frame {
+            padding: 4px;
+            background-color: var(--border-color);
+            transition: transform 0.35s ease;
+        }
+        .win-frame:hover {
+            transform: scale(1.03);
+        }
+
+        /* 頁面滾動淡入動畫 */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== 固定式導航列 (Sticky Header) ==================== -->
+    <header class="sticky top-0 z-50 theme-card border-t-0 border-x-0 rounded-b-2xl shadow-md backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo 與 品牌名稱 -->
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 theme-border shadow-sm flex-shrink-0">
+                        <img src="https://img.ai365.fans/artworks/5c257ec3-35ec-493f-84b9-3dc26a5dca9e/py9tjzc04j.jpg"
+                             alt="貓皇起居注Logo"
+                             onerror="this.src='https://placehold.co/100x100/88ABDA/FFFFFF?text=貓皇'"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span class="text-lg sm:text-2xl font-bold tracking-wider theme-text-accent block leading-none">貓皇起居注</span>
+                        <span class="text-[11px] sm:text-xs opacity-75 tracking-widest">皇家御用貓咪史冊</span>
+                    </div>
+                </div>
+
+                <!-- 四象色系切換按鈕 (僅顯示神獸名稱，不顯示主色和輔色名稱) & 手機選單按鈕 -->
+                <div class="flex items-center gap-1.5 sm:gap-3">
+                    <div class="flex items-center bg-black/5 p-1 rounded-full border theme-border" role="group" aria-label="四象色系切換">
+                        <button type="button" onclick="setTheme('qinglong')" data-theme-btn="qinglong" class="px-2 py-1 text-xs sm:text-sm rounded-full font-bold transition">青龍</button>
+                        <button type="button" onclick="setTheme('zhuque')" data-theme-btn="zhuque" class="px-2 py-1 text-xs sm:text-sm rounded-full font-bold transition">朱雀</button>
+                        <button type="button" onclick="setTheme('baihu')" data-theme-btn="baihu" class="px-2 py-1 text-xs sm:text-sm rounded-full font-bold transition">白虎</button>
+                        <button type="button" onclick="setTheme('xuanwu')" data-theme-btn="xuanwu" class="px-2 py-1 text-xs sm:text-sm rounded-full font-bold transition">玄武</button>
+                    </div>
+
+                    <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl btn-imperial" aria-label="展開導航選單">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 桌機版導航列 -->
+            <nav class="hidden lg:flex items-center justify-between py-2 border-t border-black/10 text-sm font-bold">
+                <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">🐾 貓皇起居注</button>
+                <button type="button" onclick="navigateTo('profile')" data-nav="profile" class="nav-link px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">👑 貓皇御容</button>
+                <button type="button" onclick="navigateTo('diet')" data-nav="diet" class="nav-link px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">🥣 御膳日誌</button>
+                <button type="button" onclick="navigateTo('health')" data-nav="health" class="nav-link px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">🩺 龍體日誌</button>
+                <button type="button" onclick="navigateTo('allergy')" data-nav="allergy" class="nav-link px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">🌿 貓皇過敏</button>
+                <button type="button" onclick="navigateTo('vaccine')" data-nav="vaccine" class="nav-link px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">💉 貓皇驅蟲、疫苗</button>
+                <button type="button" onclick="navigateTo('report')" data-nav="report" class="nav-link px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">📜 診視報告管理</button>
+                <button type="button" onclick="navigateTo('ai')" data-nav="ai" class="nav-link px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">🏮 AI微臣諫言</button>
+                <button type="button" onclick="navigateTo('about')" data-nav="about" class="nav-link px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">🏯 關於我們</button>
+            </nav>
+        </div>
+
+        <!-- 手機/平板版展開選單 -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-black/10 px-4 pt-2 pb-4 bg-white/95 rounded-b-2xl shadow-xl">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 text-sm font-bold">
+                <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link p-3 rounded-xl text-left border border-black/10">🐾 貓皇起居注</button>
+                <button type="button" onclick="navigateTo('profile')" data-nav="profile" class="nav-link p-3 rounded-xl text-left border border-black/10">👑 貓皇御容</button>
+                <button type="button" onclick="navigateTo('diet')" data-nav="diet" class="nav-link p-3 rounded-xl text-left border border-black/10">🥣 御膳日誌</button>
+                <button type="button" onclick="navigateTo('health')" data-nav="health" class="nav-link p-3 rounded-xl text-left border border-black/10">🩺 龍體日誌</button>
+                <button type="button" onclick="navigateTo('allergy')" data-nav="allergy" class="nav-link p-3 rounded-xl text-left border border-black/10">🌿 貓皇過敏</button>
+                <button type="button" onclick="navigateTo('vaccine')" data-nav="vaccine" class="nav-link p-3 rounded-xl text-left border border-black/10">💉 貓皇驅蟲、疫苗</button>
+                <button type="button" onclick="navigateTo('report')" data-nav="report" class="nav-link p-3 rounded-xl text-left border border-black/10">📜 診視報告管理</button>
+                <button type="button" onclick="navigateTo('ai')" data-nav="ai" class="nav-link p-3 rounded-xl text-left border border-black/10">🏮 AI微臣諫言</button>
+                <button type="button" onclick="navigateTo('about')" data-nav="about" class="nav-link p-3 rounded-xl text-left border border-black/10 col-span-2 sm:col-span-1">🏯 關於我們</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 全域提示訊息區 (取代 alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ==================== 主內容容器 ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+
+        <!-- ===================================================================== -->
+        <!-- 【首頁：貓皇起居注】 -->
+        <!-- ===================================================================== -->
+        <section id="page-home" class="page-view space-y-12">
+            <!-- Hero Section -->
+            <div class="fade-in-section theme-card rounded-3xl p-6 sm:p-12 relative overflow-hidden">
+                <!-- 古風幾何窗框留白背景裝飾 -->
+                <div class="absolute -top-14 -right-14 w-48 h-48 win-circle opacity-15 theme-bg-accent-3 pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-40 h-40 win-fan opacity-15 theme-bg-accent-1 pointer-events-none"></div>
+
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
+                    <div class="text-center md:text-left space-y-5 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold btn-sub-imperial shadow-sm">
+                            <!-- 貓耳圖標 SVG -->
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C9.5 3 7.5 4.2 7.5 4.2L4.5 1.5L3.5 7.5C2.5 9 2 10.8 2 12.5C2 17.8 6.5 22 12 22C17.5 22 22 17.8 22 12.5C22 10.8 21.5 9 20.5 7.5L19.5 1.5L16.5 4.2C16.5 4.2 14.5 3 12 3Z"/></svg>
+                            <span>御賜宮廷貓咪起居史冊</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight theme-text-accent">
+                            貓皇起居注：<br class="sm:hidden">紀錄貓皇的史冊
+                        </h1>
+
+                        <p class="text-base sm:text-lg opacity-90 leading-relaxed">
+                            承襲東方古典宮廷雅韻，結合細膩專業的現代照護邏輯。從御容登基、三餐御膳、龍體脈象到過敏禁忌與太醫卷宗，為敬愛的貓皇編纂萬世流芳的起居實錄。
+                        </p>
+
+                        <div class="flex flex-wrap justify-center md:justify-start gap-3 pt-2">
+                            <button type="button" onclick="navigateTo('profile')" class="btn-imperial px-6 py-3 rounded-2xl font-bold text-base sm:text-lg shadow-md">
+                                👑 登錄貓皇御容
+                            </button>
+                            <button type="button" onclick="navigateTo('diet')" class="btn-sub-imperial px-6 py-3 rounded-2xl font-bold text-base sm:text-lg shadow-sm">
+                                🥣 呈報今日御膳
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 古風八角形窗框主視覺 -->
+                    <div class="w-56 h-56 sm:w-72 sm:h-72 flex-shrink-0 win-frame win-octagon shadow-xl">
+                        <div class="w-full h-full win-octagon overflow-hidden bg-white">
+                            <img src="https://img.ai365.fans/artworks/5c257ec3-35ec-493f-84b9-3dc26a5dca9e/py9tjzc04j.jpg"
+                                 alt="貓皇起居注皇家御用徽章"
+                                 onerror="this.src='https://placehold.co/400x400/2E59A7/FFFFFF?text=貓皇起居注'"
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 貓皇起居注：各功能截圖輪播式佈局 (運用六種古風幾何窗框) -->
+            <div class="fade-in-section space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold theme-text-accent">🏯 貓皇起居注・七大典藏卷宗</h2>
+                        <p class="text-sm sm:text-base opacity-80 mt-1">左右滑動古風窗格預覽各殿功能，點擊即刻進入編纂</p>
+                    </div>
+                    <div class="flex items-center gap-2 self-end">
+                        <button type="button" onclick="scrollCarousel(-1)" class="p-2.5 rounded-full btn-imperial shadow" aria-label="向左滑動">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <button type="button" onclick="scrollCarousel(1)" class="p-2.5 rounded-full btn-imperial shadow" aria-label="向右滑動">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="feature-carousel" class="flex overflow-x-auto gap-5 pb-4 snap-x snap-mandatory no-scrollbar scroll-smooth">
+                    <!-- 1. 貓皇御容 (圓形窗框) -->
+                    <article onclick="navigateTo('profile')" class="snap-start flex-shrink-0 w-72 sm:w-80 theme-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1.5 transition-all flex flex-col items-center text-center justify-between">
+                        <div class="w-32 h-32 win-frame win-circle mb-4">
+                            <div class="w-full h-full win-circle bg-amber-50 flex flex-col items-center justify-center p-3">
+                                <span class="text-4xl mb-1">👑</span>
+                                <span class="text-xs font-bold theme-text-accent">圓形御容窗</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold theme-text-accent mb-2">貓皇御容</h3>
+                            <p class="text-sm opacity-80 leading-relaxed">上傳御照、自動換算歲數、56種名貓品種、BCS體態與MCS肌肉量雙欄評估。</p>
+                        </div>
+                        <span class="mt-4 px-4 py-1.5 rounded-full text-xs font-bold btn-imperial">進入御容殿 🐾</span>
+                    </article>
+
+                    <!-- 2. 御膳日誌 (扇形窗框) -->
+                    <article onclick="navigateTo('diet')" class="snap-start flex-shrink-0 w-72 sm:w-80 theme-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1.5 transition-all flex flex-col items-center text-center justify-between">
+                        <div class="w-36 h-32 win-frame win-fan mb-4">
+                            <div class="w-full h-full win-fan bg-emerald-50 flex flex-col items-center justify-center p-3">
+                                <span class="text-4xl mb-1">🥣</span>
+                                <span class="text-xs font-bold theme-text-accent">扇形御膳窗</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold theme-text-accent mb-2">御膳日誌</h3>
+                            <p class="text-sm opacity-80 leading-relaxed">詳載早膳、午膳、晚膳乾糧罐頭實吃量與飲水，附月度雙儀表板趨勢圖表。</p>
+                        </div>
+                        <span class="mt-4 px-4 py-1.5 rounded-full text-xs font-bold btn-imperial">呈報御膳 🐾</span>
+                    </article>
+
+                    <!-- 3. 龍體日誌 (六角形窗框) -->
+                    <article onclick="navigateTo('health')" class="snap-start flex-shrink-0 w-72 sm:w-80 theme-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1.5 transition-all flex flex-col items-center text-center justify-between">
+                        <div class="w-36 h-32 win-frame win-hexagon mb-4">
+                            <div class="w-full h-full win-hexagon bg-sky-50 flex flex-col items-center justify-center p-3">
+                                <span class="text-4xl mb-1">🩺</span>
+                                <span class="text-xs font-bold theme-text-accent">六角脈診窗</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold theme-text-accent mb-2">龍體日誌</h3>
+                            <p class="text-sm opacity-80 leading-relaxed">監測體溫、呼吸心跳、便便形狀顏色與尿量血尿，自動篩檢每日異常徵兆。</p>
+                        </div>
+                        <span class="mt-4 px-4 py-1.5 rounded-full text-xs font-bold btn-imperial">請安脈診 🐾</span>
+                    </article>
+
+                    <!-- 4. 貓皇過敏 (八角形窗框) -->
+                    <article onclick="navigateTo('allergy')" class="snap-start flex-shrink-0 w-72 sm:w-80 theme-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1.5 transition-all flex flex-col items-center text-center justify-between">
+                        <div class="w-32 h-32 win-frame win-octagon mb-4">
+                            <div class="w-full h-full win-octagon bg-rose-50 flex flex-col items-center justify-center p-3">
+                                <span class="text-4xl mb-1">🌿</span>
+                                <span class="text-xs font-bold theme-text-accent">八角禁忌窗</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold theme-text-accent mb-2">貓皇過敏</h3>
+                            <p class="text-sm opacity-80 leading-relaxed">收錄 AllerSpot® DC72 十二大類72項過敏原清冊，精準標記貓皇敏感禁忌。</p>
+                        </div>
+                        <span class="mt-4 px-4 py-1.5 rounded-full text-xs font-bold btn-imperial">查閱禁忌 🐾</span>
+                    </article>
+
+                    <!-- 5. 貓皇驅蟲、疫苗 (正方形窗框) -->
+                    <article onclick="navigateTo('vaccine')" class="snap-start flex-shrink-0 w-72 sm:w-80 theme-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1.5 transition-all flex flex-col items-center text-center justify-between">
+                        <div class="w-32 h-32 win-frame win-square mb-4">
+                            <div class="w-full h-full win-square bg-indigo-50 flex flex-col items-center justify-center p-3">
+                                <span class="text-4xl mb-1">💉</span>
+                                <span class="text-xs font-bold theme-text-accent">方正護體窗</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold theme-text-accent mb-2">貓皇驅蟲、疫苗</h3>
+                            <p class="text-sm opacity-80 leading-relaxed">完整記錄驅蟲藥劑與四大核心、兩大非核心疫苗廠牌、無佐劑標註與歷史紀錄。</p>
+                        </div>
+                        <span class="mt-4 px-4 py-1.5 rounded-full text-xs font-bold btn-imperial">檢視護體曆 🐾</span>
+                    </article>
+
+                    <!-- 6. 診視報告管理 (長方形窗框) -->
+                    <article onclick="navigateTo('report')" class="snap-start flex-shrink-0 w-72 sm:w-80 theme-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1.5 transition-all flex flex-col items-center text-center justify-between">
+                        <div class="w-44 h-28 win-frame win-rect mb-4">
+                            <div class="w-full h-full win-rect bg-stone-50 flex flex-col items-center justify-center p-3">
+                                <span class="text-4xl mb-1">📜</span>
+                                <span class="text-xs font-bold theme-text-accent">長方卷宗窗</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold theme-text-accent mb-2">診視報告管理</h3>
+                            <p class="text-sm opacity-80 leading-relaxed">分門別類歸檔太醫院看診紀錄與手術紀錄，完整留存診斷、手術內容與照護建議。</p>
+                        </div>
+                        <span class="mt-4 px-4 py-1.5 rounded-full text-xs font-bold btn-imperial">調閱卷宗 🐾</span>
+                    </article>
+
+                    <!-- 7. AI微臣諫言 (圓形窗框) -->
+                    <article onclick="navigateTo('ai')" class="snap-start flex-shrink-0 w-72 sm:w-80 theme-card rounded-3xl p-6 cursor-pointer hover:-translate-y-1.5 transition-all flex flex-col items-center text-center justify-between">
+                        <div class="w-32 h-32 win-frame win-circle mb-4">
+                            <div class="w-full h-full win-circle bg-amber-100 flex flex-col items-center justify-center p-3">
+                                <span class="text-4xl mb-1">🏮</span>
+                                <span class="text-xs font-bold theme-text-accent">翰林智囊窗</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold theme-text-accent mb-2">AI微臣諫言</h3>
+                            <p class="text-sm opacity-80 leading-relaxed">整合六大卷宗異常指標，參照 WSAVA 與台灣腎貓協會等權威指南呈上諫言報告。</p>
+                        </div>
+                        <span class="mt-4 px-4 py-1.5 rounded-full text-xs font-bold btn-imperial">宣召微臣 🐾</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 【第一頁：貓皇御容】 -->
+        <!-- ===================================================================== -->
+        <section id="page-profile" class="page-view hidden space-y-8">
+            <div class="theme-card rounded-3xl p-6 sm:p-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/10 pb-5 mb-6">
+                    <div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full btn-sub-imperial">第一卷・皇家戶籍</span>
+                        <h1 class="text-2xl sm:text-4xl font-bold theme-text-accent mt-2">貓皇起居注：貓皇御容</h1>
+                    </div>
+                    <!-- 古風圓形御照預覽窗框 -->
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 win-frame win-circle mx-auto sm:mx-0 flex-shrink-0 shadow-md">
+                        <div class="w-full h-full win-circle overflow-hidden bg-amber-50 flex items-center justify-center">
+                            <img id="cat-photo-preview" src="https://img.ai365.fans/artworks/5c257ec3-35ec-493f-84b9-3dc26a5dca9e/py9tjzc04j.jpg"
+                                 alt="貓皇御容照片預覽" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <form id="form-profile" novalidate class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- 御容 (可上傳貓咪照片) -->
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-bold mb-1.5">御容（上傳貓咪照片）</label>
+                            <input type="file" id="cat-photo-input" accept="image/*"
+                                   class="w-full px-4 py-2 rounded-xl border-2 theme-border bg-white/85 text-sm file:mr-4 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-amber-800 file:text-white hover:file:bg-amber-700">
+                        </div>
+
+                        <!-- 御名：必填 -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1.5">御名 <span class="text-rose-600">*</span></label>
+                            <input type="text" id="cat-name" required placeholder="請輸入貓皇聖號（例如：橘大王）"
+                                   class="w-full px-4 py-2.5 rounded-xl border-2 theme-border bg-white/90 focus:outline-none">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+
+                        <!-- 生日：必填(加註如不知道可寫一個能推算出靠近實際年齡的日子) -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1.5">
+                                生日 <span class="text-rose-600">*</span>
+                                <span class="text-xs font-normal opacity-75">（如不知道可寫一個能推算出靠近實際年齡的日子）</span>
+                            </label>
+                            <input type="date" id="cat-birthday" required
+                                   class="w-full px-4 py-2.5 rounded-xl border-2 theme-border bg-white/90 focus:outline-none">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+
+                        <!-- 年齡：(可根據生日自動計算出今天的年齡) -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1.5">年齡（根據生日自動計算今天年齡）</label>
+                            <input type="text" id="cat-age" readonly placeholder="選擇生日後自動換算..."
+                                   class="w-full px-4 py-2.5 rounded-xl border-2 theme-border bg-black/5 font-bold theme-text-accent">
+                        </div>
+
+                        <!-- 性別 -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1.5">性別</label>
+                            <select id="cat-gender" class="w-full px-4 py-2.5 rounded-xl border-2 theme-border bg-white/90 focus:outline-none">
+                                <option value="">請選擇性別...</option>
+                                <option value="公貓（皇子）">公貓（皇子）</option>
+                                <option value="母貓（公主）">母貓（公主）</option>
+                            </select>
+                        </div>
+
+                        <!-- 體重 -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1.5">體重 (kg)</label>
+                            <input type="number" id="cat-weight" step="0.05" min="0.1" max="30" placeholder="例如：4.5"
+                                   class="w-full px-4 py-2.5 rounded-xl border-2 theme-border bg-white/90 focus:outline-none">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+
+                        <!-- 血型：必填(選項增加不知道) -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1.5">血型 <span class="text-rose-600">*</span></label>
+                            <select id="cat-blood" required class="w-full px-4 py-2.5 rounded-xl border-2 theme-border bg-white/90 focus:outline-none">
+                                <option value="">請選擇血型...</option>
+                                <option value="A型">A型</option>
+                                <option value="B型">B型</option>
+                                <option value="AB型">AB型</option>
+                                <option value="不知道">不知道</option>
+                            </select>
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+
+                        <!-- 結紮：選項為有、無 -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1.5">結紮</label>
+                            <select id="cat-neutered" class="w-full px-4 py-2.5 rounded-xl border-2 theme-border bg-white/90 focus:outline-none">
+                                <option value="有">有</option>
+                                <option value="無">無</option>
+                            </select>
+                        </div>
+
+                        <!-- 結紮日期：必填(如前面結紮為無則不用必填) -->
+                        <div id="neutered-date-wrapper">
+                            <label class="block text-sm font-bold mb-1.5">
+                                結紮日期 <span id="neutered-req-star" class="text-rose-600">*</span>
+                            </label>
+                            <input type="date" id="cat-neutered-date" required
+                                   class="w-full px-4 py-2.5 rounded-xl border-2 theme-border bg-white/90 focus:outline-none">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+
+                        <!-- 品種：下拉式選單 (完整收錄指定56種品種) -->
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-bold mb-1.5">品種</label>
+                            <select id="cat-breed" class="w-full px-4 py-2.5 rounded-xl border-2 theme-border bg-white/90 focus:outline-none">
+                                <option value="">請選擇貓皇品種...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- BCS：必填，分兩欄左邊欄根據右邊描述自動顯示分數 -->
+                    <div class="p-5 rounded-2xl bg-black/5 border theme-border space-y-3">
+                        <label class="block text-base font-bold theme-text-accent">BCS 體態評分（必填：請於右側選擇描述，左側自動顯示分數） <span class="text-rose-600">*</span></label>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                            <div class="md:col-span-3 p-4 rounded-xl bg-white border-2 theme-border text-center">
+                                <span class="text-xs opacity-70 block">自動判定分數</span>
+                                <span id="profile-bcs-score-display" class="text-2xl font-bold theme-text-accent">-- 分</span>
+                            </div>
+                            <div class="md:col-span-9">
+                                <select id="profile-bcs-select" required class="w-full px-4 py-3 rounded-xl border-2 theme-border bg-white text-sm leading-relaxed">
+                                    <option value="">請選擇最符合貓皇目前觸診與外觀之描述...</option>
+                                </select>
+                                <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                            </div>
+                        </div>
+                        <!-- BCS 動態微臣諫言提示 (小於4 / 等於4、5 / 大於5) -->
+                        <div id="profile-bcs-advice" class="hidden p-3.5 rounded-xl font-bold text-sm sm:text-base border"></div>
+                    </div>
+
+                    <!-- MCS：必填，分兩欄左邊欄根據右邊描述顯示左邊肌肉狀態 -->
+                    <div class="p-5 rounded-2xl bg-black/5 border theme-border space-y-3">
+                        <label class="block text-base font-bold theme-text-accent">MCS 肌肉量評分（必填：請於右側選擇描述，左側自動顯示肌肉狀態） <span class="text-rose-600">*</span></label>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                            <div class="md:col-span-4 p-4 rounded-xl bg-white border-2 theme-border text-center">
+                                <span class="text-xs opacity-70 block">自動判定肌肉狀態</span>
+                                <span id="profile-mcs-status-display" class="text-lg font-bold theme-text-accent">尚未選擇</span>
+                            </div>
+                            <div class="md:col-span-8">
+                                <select id="profile-mcs-select" required class="w-full px-4 py-3 rounded-xl border-2 theme-border bg-white text-sm leading-relaxed">
+                                    <option value="">請選擇最符合貓皇脊椎與頭骨肌肉觸感之描述...</option>
+                                </select>
+                                <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 毛色：選填 & 特徵：選填 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-bold mb-1.5">毛色（選填）</label>
+                            <input type="text" id="cat-color" placeholder="例如：橘白相間、三花、純白"
+                                   class="w-full px-4 py-2.5 rounded-xl border-2 theme-border bg-white/90 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1.5">特徵（選填）</label>
+                            <input type="text" id="cat-features" placeholder="例如：麒麟尾、鼻頭有小黑痣"
+                                   class="w-full px-4 py-2.5 rounded-xl border-2 theme-border bg-white/90 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button type="submit" class="btn-imperial px-8 py-3 rounded-2xl font-bold text-base shadow-md">
+                            📜 頒旨存檔（儲存貓皇御容）
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 貓皇御容儀表板概覽 -->
+            <div id="profile-dashboard-card" class="theme-card rounded-3xl p-6 sm:p-8 hidden">
+                <h2 class="text-xl sm:text-2xl font-bold theme-text-accent mb-4">👑 現行登基貓皇御容儀表板</h2>
+                <div id="profile-dashboard-content" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm sm:text-base"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 【第二頁：御膳日誌】 -->
+        <!-- ===================================================================== -->
+        <section id="page-diet" class="page-view hidden space-y-8">
+            <div class="theme-card rounded-3xl p-6 sm:p-10">
+                <span class="text-xs font-bold px-3 py-1 rounded-full btn-sub-imperial">第二卷・御膳房實錄</span>
+                <h1 class="text-2xl sm:text-4xl font-bold theme-text-accent mt-2 mb-6">貓皇起居注：御膳日誌</h1>
+
+                <form id="form-diet" novalidate class="space-y-6">
+                    <div class="p-5 rounded-2xl bg-black/5 border theme-border">
+                        <h2 class="text-xl font-bold theme-text-accent mb-3">🍱 貓皇御膳</h2>
+                        <div class="max-w-xs">
+                            <label class="block text-sm font-bold mb-1">御膳日期 <span class="text-rose-600">*</span></label>
+                            <input type="date" id="diet-date" required class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+                    </div>
+
+                    <!-- 三膳輸入區塊 (早膳、午膳、晚膳) -->
+                    <div id="meals-form-container" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- 由 JS 動態產生「貓皇早膳」、「貓皇午膳」、「貓皇晚膳」完全一致的結構 -->
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn-imperial px-8 py-3 rounded-2xl font-bold text-base shadow-md">
+                            🥣 呈報今日三膳紀錄
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 第一個儀錶板：以月為單位，長條圖顯示乾糧和罐頭每日總計份量、折線圖顯示乾糧和罐頭實際吃完的份量 -->
+            <div class="theme-card rounded-3xl p-6 sm:p-8 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold theme-text-accent">📊 御膳儀錶板（一）：月度乾糧與罐頭份量對照</h2>
+                        <p class="text-xs sm:text-sm opacity-75">長條圖：每日總計給予份量(g)｜折線圖：每日實際吃完份量(g)</p>
+                    </div>
+                    <input type="month" id="diet-chart-month-1" class="px-3 py-2 rounded-xl border-2 theme-border bg-white text-sm font-bold">
+                </div>
+                <div class="w-full h-72 sm:h-80">
+                    <canvas id="chart-diet-food"></canvas>
+                </div>
+            </div>
+
+            <!-- 第二個儀錶板：以月為單位，長條圖顯示總飲水量以及建議飲水量(根據龍體日誌填入的體重*40~60ml) -->
+            <div class="theme-card rounded-3xl p-6 sm:p-8 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold theme-text-accent">💧 御膳儀錶板（二）：月度總飲水量與建議飲水量</h2>
+                        <p id="water-recommend-hint" class="text-xs sm:text-sm opacity-80 font-bold">建議飲水量依據龍體日誌最新體重 × 40~60ml 計算</p>
+                    </div>
+                    <input type="month" id="diet-chart-month-2" class="px-3 py-2 rounded-xl border-2 theme-border bg-white text-sm font-bold">
+                </div>
+                <div class="w-full h-72 sm:h-80">
+                    <canvas id="chart-diet-water"></canvas>
+                </div>
+            </div>
+
+            <!-- 近期御膳歷史紀錄 -->
+            <div class="theme-card rounded-3xl p-6 sm:p-8">
+                <h3 class="text-xl font-bold theme-text-accent mb-4">📜 歷日御膳呈報清冊</h3>
+                <div id="list-diet" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 【第三頁：龍體日誌】 -->
+        <!-- ===================================================================== -->
+        <section id="page-health" class="page-view hidden space-y-8">
+            <div class="theme-card rounded-3xl p-6 sm:p-10">
+                <div class="flex items-center justify-between border-b border-black/10 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full btn-sub-imperial">第三卷・太醫院請安脈案</span>
+                        <h1 class="text-2xl sm:text-4xl font-bold theme-text-accent mt-2">貓皇起居注：龍體日誌</h1>
+                    </div>
+                    <!-- 貓掌元素古風六角窗框 -->
+                    <div class="w-16 h-16 win-frame win-hexagon hidden sm:block">
+                        <div class="w-full h-full win-hexagon bg-sky-50 flex items-center justify-center text-2xl">🐾</div>
+                    </div>
+                </div>
+
+                <form id="form-health" novalidate class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- 紀錄日期 -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1">紀錄日期 <span class="text-rose-600">*</span></label>
+                            <input type="date" id="health-date" required class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+
+                        <!-- 體重 -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1">體重 (kg) <span class="text-rose-600">*</span></label>
+                            <input type="number" id="health-weight" step="0.05" min="0.1" max="30" required placeholder="例如：4.8" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+
+                        <!-- 體溫：(小字註記：※肛溫正常範圍38~39.5℃) -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1">
+                                體溫 (℃) <span class="text-rose-600">*</span>
+                                <span class="text-xs font-normal opacity-75">※肛溫正常範圍38~39.5℃</span>
+                            </label>
+                            <input type="number" id="health-temp" step="0.1" min="34" max="43" required placeholder="例如：38.5" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+
+                        <!-- 便便狀態：(形狀 & 顏色) -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1">便便狀態－形狀 <span class="text-rose-600">*</span></label>
+                            <select id="health-poop-shape" required class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                                <option value="正常便便">正常便便</option>
+                                <option value="水便">水便</option>
+                                <option value="軟便">軟便</option>
+                                <option value="硬便">硬便</option>
+                                <option value="羊便便">羊便便</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold mb-1">便便狀態－顏色 <span class="text-rose-600">*</span></label>
+                            <select id="health-poop-color" required class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                                <option value="深棕色">深棕色</option>
+                                <option value="綠色">綠色</option>
+                                <option value="橘黃">橘黃</option>
+                                <option value="灰色">灰色</option>
+                                <option value="黑色">黑色</option>
+                                <option value="白點色">白點色</option>
+                                <option value="紅色">紅色</option>
+                            </select>
+                        </div>
+
+                        <!-- 尿量：(分量、是否血尿) -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-sm font-bold mb-1">尿量－分量 <span class="text-rose-600">*</span></label>
+                                <select id="health-urine-vol" required class="w-full px-2.5 py-2.5 rounded-xl border-2 theme-border bg-white">
+                                    <option value="正常">正常</option>
+                                    <option value="多">多</option>
+                                    <option value="少">少</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-1">是否血尿 <span class="text-rose-600">*</span></label>
+                                <select id="health-urine-blood" required class="w-full px-2.5 py-2.5 rounded-xl border-2 theme-border bg-white">
+                                    <option value="否">否</option>
+                                    <option value="是">是</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 呼吸頻率：(僅限填寫數字。小字註記：※放鬆或睡眠狀態下，每分鐘30~40次) -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1">
+                                呼吸頻率（次/分）
+                                <span class="text-xs font-normal opacity-75 block">※放鬆或睡眠狀態下，每分鐘30~40次</span>
+                            </label>
+                            <input type="number" id="health-resp" min="5" max="150" step="1" placeholder="僅限填寫數字（如 32）" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+
+                        <!-- 心跳速率：(僅限填寫數字。小字註記：※每分鐘120~180次) -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1">
+                                心跳速率（次/分）
+                                <span class="text-xs font-normal opacity-75 block">※每分鐘120~180次</span>
+                            </label>
+                            <input type="number" id="health-heart" min="40" max="300" step="1" placeholder="僅限填寫數字（如 150）" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+
+                        <!-- 外觀特徵：(如正常請空白) -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1">外觀特徵 <span class="text-xs font-normal opacity-75">（如正常請空白）</span></label>
+                            <input type="text" id="health-appearance" placeholder="如正常請空白" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                        </div>
+
+                        <!-- 活動力：(如正常請空白) -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1">活動力 <span class="text-xs font-normal opacity-75">（如正常請空白）</span></label>
+                            <input type="text" id="health-activity" placeholder="如正常請空白" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                        </div>
+
+                        <!-- 精神力：(如正常請空白) -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1">精神力 <span class="text-xs font-normal opacity-75">（如正常請空白）</span></label>
+                            <input type="text" id="health-spirit" placeholder="如正常請空白" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                        </div>
+
+                        <!-- 嘔吐：(如正常請空白) -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1">嘔吐 <span class="text-xs font-normal opacity-75">（如正常請空白）</span></label>
+                            <input type="text" id="health-vomit" placeholder="如正常請空白（可填次數與內容物）" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                        </div>
+
+                        <!-- 其他異常行為：(如正常請空白) -->
+                        <div class="sm:col-span-2 lg:col-span-3">
+                            <label class="block text-sm font-bold mb-1">其他異常行為 <span class="text-xs font-normal opacity-75">（如正常請空白）</span></label>
+                            <input type="text" id="health-other" placeholder="如正常請空白" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                        </div>
+                    </div>
+
+                    <!-- BCS：必填，分兩欄左邊欄根據右邊描述自動顯示分數 (小於5 / 等於5 / 大於5) -->
+                    <div class="p-5 rounded-2xl bg-black/5 border theme-border space-y-3">
+                        <label class="block text-base font-bold theme-text-accent">BCS 體態評分（必填） <span class="text-rose-600">*</span></label>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                            <div class="md:col-span-3 p-4 rounded-xl bg-white border-2 theme-border text-center">
+                                <span class="text-xs opacity-70 block">自動判定分數</span>
+                                <span id="health-bcs-score-display" class="text-2xl font-bold theme-text-accent">-- 分</span>
+                            </div>
+                            <div class="md:col-span-9">
+                                <select id="health-bcs-select" required class="w-full px-4 py-3 rounded-xl border-2 theme-border bg-white text-sm leading-relaxed">
+                                    <option value="">請選擇最符合貓皇當日體態之描述...</option>
+                                </select>
+                                <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                            </div>
+                        </div>
+                        <div id="health-bcs-advice" class="hidden p-3.5 rounded-xl font-bold text-sm sm:text-base border"></div>
+                    </div>
+
+                    <!-- MCS：必填，分兩欄左邊欄根據右邊描述顯示左邊肌肉狀態 -->
+                    <div class="p-5 rounded-2xl bg-black/5 border theme-border space-y-3">
+                        <label class="block text-base font-bold theme-text-accent">MCS 肌肉量評分（必填） <span class="text-rose-600">*</span></label>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                            <div class="md:col-span-4 p-4 rounded-xl bg-white border-2 theme-border text-center">
+                                <span class="text-xs opacity-70 block">自動判定肌肉狀態</span>
+                                <span id="health-mcs-status-display" class="text-lg font-bold theme-text-accent">尚未選擇</span>
+                            </div>
+                            <div class="md:col-span-8">
+                                <select id="health-mcs-select" required class="w-full px-4 py-3 rounded-xl border-2 theme-border bg-white text-sm leading-relaxed">
+                                    <option value="">請選擇最符合貓皇當日肌肉量之描述...</option>
+                                </select>
+                                <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn-imperial px-8 py-3 rounded-2xl font-bold text-base shadow-md">
+                            🩺 登錄龍體請安日誌
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 顯示有異常紀錄 (以日為單位自動抓取異常定義) -->
+            <div class="theme-card rounded-3xl p-6 sm:p-8 border-rose-700">
+                <h2 class="text-xl sm:text-2xl font-bold text-rose-800 mb-2">⚠️ 龍體異常警示紀錄（以日為單位自動篩檢）</h2>
+                <p class="text-xs sm:text-sm opacity-80 mb-4">自動抓取體溫非38~39.5℃、異常便便形狀/顏色、血尿/尿少、呼吸非30~40、心跳非120~180及填寫異常行為之紀錄</p>
+                <div id="list-health-abnormal" class="space-y-3"></div>
+            </div>
+
+            <!-- 全部龍體歷史紀錄 -->
+            <div class="theme-card rounded-3xl p-6 sm:p-8">
+                <h3 class="text-xl font-bold theme-text-accent mb-4">📜 歷日龍體請安總冊</h3>
+                <div id="list-health" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 【第四頁：貓皇過敏】 -->
+        <!-- ===================================================================== -->
+        <section id="page-allergy" class="page-view hidden space-y-8">
+            <div class="theme-card rounded-3xl p-6 sm:p-10">
+                <span class="text-xs font-bold px-3 py-1 rounded-full btn-sub-imperial">第四卷・御膳房與寢宮禁忌冊</span>
+                <h1 class="text-2xl sm:text-4xl font-bold theme-text-accent mt-2 mb-2">貓皇起居注：貓皇過敏</h1>
+                <p class="text-xs sm:text-sm opacity-80 mb-6">
+                    ※資料來源：<a href="https://www.ebs.com.tw/products/allerspot-dc72/" target="_blank" rel="noopener noreferrer" class="underline font-bold theme-text-accent">凌越生醫股份有限公司 AllerSpot® DC72 犬貓過敏原檢測項目</a>
+                </p>
+
+                <form id="form-allergy" novalidate class="space-y-6">
+                    <!-- 十二大類過敏原多選勾選網格 (由 JS 動態渲染) -->
+                    <div id="allergy-categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-black/10">
+                        <span id="allergy-selected-count" class="text-sm font-bold theme-text-accent">目前已勾選 0 項過敏原</span>
+                        <button type="submit" class="btn-imperial px-8 py-3 rounded-2xl font-bold text-base shadow-md">
+                            🌿 儲存貓皇過敏禁忌清冊
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 已登錄之貓皇過敏原總覽 -->
+            <div class="theme-card rounded-3xl p-6 sm:p-8">
+                <h2 class="text-xl sm:text-2xl font-bold text-rose-800 mb-4">⚠️ 現行貓皇過敏禁忌總覽</h2>
+                <div id="list-allergy" class="flex flex-wrap gap-2.5"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 【第五頁：貓皇驅蟲、疫苗】 -->
+        <!-- ===================================================================== -->
+        <section id="page-vaccine" class="page-view hidden space-y-8">
+            <!-- 驅蟲藥表單與歷史紀錄 -->
+            <div class="theme-card rounded-3xl p-6 sm:p-10 space-y-6">
+                <div>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full btn-sub-imperial">第五卷・宮廷護體防疫曆</span>
+                    <h1 class="text-2xl sm:text-4xl font-bold theme-text-accent mt-2">貓皇起居注：貓皇驅蟲、疫苗</h1>
+                </div>
+
+                <form id="form-deworm" novalidate class="p-5 rounded-2xl bg-black/5 border theme-border space-y-4">
+                    <h2 class="text-xl font-bold theme-text-accent">🛡️ 驅蟲藥紀錄</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-1">驅蟲藥（請填驅蟲藥名稱，如有適用的公斤數也請填上） <span class="text-rose-600">*</span></label>
+                            <input type="text" id="deworm-name" required placeholder="例如：寵愛Plus（2.6~5kg適用）"
+                                   class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">施打日期 <span class="text-rose-600">*</span></label>
+                            <input type="date" id="deworm-date" required class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn-imperial px-6 py-2.5 rounded-xl font-bold text-sm">➕ 登錄驅蟲藥紀錄</button>
+                    </div>
+                </form>
+
+                <div>
+                    <h3 class="text-lg font-bold theme-text-accent mb-3">📜 驅蟲藥施打歷史紀錄區域</h3>
+                    <div id="list-deworm" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <!-- 核心疫苗與非核心疫苗表單與歷史紀錄 -->
+            <div class="theme-card rounded-3xl p-6 sm:p-10 space-y-6">
+                <form id="form-vaccine" novalidate class="space-y-6">
+                    <!-- 核心疫苗 -->
+                    <div class="p-5 rounded-2xl bg-black/5 border theme-border space-y-4">
+                        <h2 class="text-xl font-bold theme-text-accent">💉 核心疫苗</h2>
+                        <div id="core-vaccines-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+
+                    <!-- 非核心疫苗 -->
+                    <div class="p-5 rounded-2xl bg-black/5 border theme-border space-y-4">
+                        <h2 class="text-xl font-bold theme-text-accent">💉 非核心疫苗</h2>
+                        <div id="noncore-vaccines-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn-imperial px-8 py-3 rounded-2xl font-bold text-base shadow-md">
+                            💉 儲存疫苗施打紀錄
+                        </button>
+                    </div>
+                </form>
+
+                <div class="pt-4 border-t border-black/10">
+                    <h3 class="text-lg font-bold theme-text-accent mb-3">📜 疫苗施打歷史紀錄區域</h3>
+                    <div id="list-vaccine" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 【第六頁：貓皇診視報告管理】 -->
+        <!-- ===================================================================== -->
+        <section id="page-report" class="page-view hidden space-y-8">
+            <div class="theme-card rounded-3xl p-6 sm:p-10 space-y-8">
+                <div>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full btn-sub-imperial">第六卷・太醫院病歷與手術檔案</span>
+                    <h1 class="text-2xl sm:text-4xl font-bold theme-text-accent mt-2">貓皇起居注：貓皇診視報告管理</h1>
+                </div>
+
+                <!-- 1. 看診紀錄表單 -->
+                <form id="form-clinic" novalidate class="p-5 rounded-2xl bg-black/5 border theme-border space-y-4">
+                    <h2 class="text-xl font-bold theme-text-accent">🏥 看診紀錄</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-1">看診日期 <span class="text-rose-600">*</span></label>
+                            <input type="date" id="clinic-date" required class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">醫院 <span class="text-rose-600">*</span></label>
+                            <input type="text" id="clinic-hospital" required placeholder="請輸入就診動物醫院名稱" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-bold mb-1">診斷 <span class="text-rose-600">*</span></label>
+                            <input type="text" id="clinic-diagnosis" required placeholder="請輸入太醫診斷結果" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-bold mb-1">照護建議 <span class="text-rose-600">*</span></label>
+                            <textarea id="clinic-advice" rows="2" required placeholder="請輸入用藥與居家照護醫囑" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white"></textarea>
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn-imperial px-6 py-2.5 rounded-xl font-bold text-sm">➕ 歸檔看診紀錄</button>
+                    </div>
+                </form>
+
+                <!-- 顯示診斷歷史紀錄區域 -->
+                <div>
+                    <h3 class="text-lg font-bold theme-text-accent mb-3">📜 診斷歷史紀錄區域</h3>
+                    <div id="list-clinic" class="space-y-3"></div>
+                </div>
+
+                <hr class="border-black/15">
+
+                <!-- 2. 手術紀錄表單 -->
+                <form id="form-surgery" novalidate class="p-5 rounded-2xl bg-black/5 border theme-border space-y-4">
+                    <h2 class="text-xl font-bold theme-text-accent">🩺 手術紀錄</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-1">手術日期 <span class="text-rose-600">*</span></label>
+                            <input type="date" id="surgery-date" required class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">醫院 <span class="text-rose-600">*</span></label>
+                            <input type="text" id="surgery-hospital" required placeholder="請輸入手術醫院名稱" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-bold mb-1">診斷 <span class="text-rose-600">*</span></label>
+                            <input type="text" id="surgery-diagnosis" required placeholder="請輸入術前診斷" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-bold mb-1">手術內容（選填）</label>
+                            <input type="text" id="surgery-content" placeholder="例如：微創絕育手術、洗牙拔牙" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-bold mb-1">照護建議 <span class="text-rose-600">*</span></label>
+                            <textarea id="surgery-advice" rows="2" required placeholder="請輸入術後戴頭套、拆線時間與照護建議" class="w-full px-3 py-2.5 rounded-xl border-2 theme-border bg-white"></textarea>
+                            <p class="error-msg text-xs text-rose-600 font-bold mt-1 hidden"></p>
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn-imperial px-6 py-2.5 rounded-xl font-bold text-sm">➕ 歸檔手術紀錄</button>
+                    </div>
+                </form>
+
+                <!-- 顯示手術歷史紀錄區域 -->
+                <div>
+                    <h3 class="text-lg font-bold theme-text-accent mb-3">📜 手術歷史紀錄區域</h3>
+                    <div id="list-surgery" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 【第七頁：AI微臣諫言】 (僅此頁導入 Gemini AI，嚴格不內建開發者金鑰) -->
+        <!-- ===================================================================== -->
+        <section id="page-ai" class="page-view hidden space-y-8">
+            <div class="theme-card rounded-3xl p-6 sm:p-10 space-y-6">
+                <div>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full btn-sub-imperial">第七卷・翰林院太醫智慧參詳</span>
+                    <h1 class="text-2xl sm:text-4xl font-bold theme-text-accent mt-2">貓皇起居注：貓皇診視報告管理</h1>
+                    <p class="text-sm font-bold opacity-80 mt-1">🏮 AI微臣諫言殿（整合全冊起居數據與國際專業照護準則）</p>
+                </div>
+
+                <!-- Gemini API Key 設定區 -->
+                <div class="p-5 rounded-2xl bg-black/5 border-2 theme-border space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <label for="gemini-api-key" class="font-bold text-base">🔑 Gemini API Key：</label>
+                        <!-- 20字以內安全性與注意事項註解 -->
+                        <span class="text-xs font-bold px-3 py-1 rounded-lg bg-rose-600/15 text-rose-900">
+                            🛡️ 註解：金鑰僅存本機，公用電腦請清除。
+                        </span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="password" id="gemini-api-key" placeholder="請貼上您的 Google AI Studio API Key (AIzaSy...)"
+                               class="flex-grow px-4 py-2.5 rounded-xl border-2 theme-border bg-white focus:outline-none">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="saveApiKeyChoice(true)" class="btn-imperial px-4 py-2.5 rounded-xl text-sm font-bold">
+                                💾 明確記住金鑰
+                            </button>
+                            <button type="button" onclick="saveApiKeyChoice(false)" class="btn-sub-imperial px-4 py-2.5 rounded-xl text-sm font-bold">
+                                ⏳ 僅本次暫存
+                            </button>
+                            <button type="button" onclick="clearApiKey()" class="bg-rose-700 hover:bg-rose-800 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition">
+                                🧹 清除金鑰
+                            </button>
+                        </div>
+                    </div>
+                    <p id="apikey-status" class="text-xs font-bold opacity-85"></p>
+
+                    <!-- 指定警語與 Google AI Studio 官方連結 -->
+                    <div class="p-4 rounded-xl bg-amber-500/15 border border-amber-700/40 text-xs sm:text-sm leading-relaxed text-amber-950 font-bold">
+                        ※使用「AI微臣諫言」所產生出的貓咪身體報告須使用飼主本人之Google Gemini，在生成過程中會消耗飼主本人Gemini的額度，如飼主同意使用本功能，須自行至
+                        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="underline text-blue-800 hover:text-blue-600">Google AI Studio API Keys</a>
+                        申請金鑰，並填入至上方Gemini API Key欄位中。
+                    </div>
+                </div>
+
+                <!-- 權威參考文獻清單展示 -->
+                <div class="p-5 rounded-2xl bg-black/5 border theme-border space-y-2">
+                    <h2 class="text-base sm:text-lg font-bold theme-text-accent">📚 微臣參詳之權威獸醫照護文獻庫</h2>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                        <li>• <a href="https://wsava.org/wp-content/uploads/2020/01/Global-Nutritional-Assesment-Guidelines-Chinese.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">WSAVA營養評估準則</a></li>
+                        <li>• <a href="https://wsava.org/wp-content/uploads/2024/05/Chinese-Ver-2024-Vaccination-Guideline-for-Dogs-Cats.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">WSAVA貓咪疫苗指南</a></li>
+                        <li>• <a href="https://wsava.org/wp-content/uploads/2023/02/Reduced_Chinese_Simplified_2022%E5%B9%B4WSAVA%E7%96%BC%E7%97%9B%E8%AF%86%E5%88%AB%E3%80%81%E8%AF%84%E4%BC%B0%E5%92%8C%E6%B2%BB%E7%96%97%E6%8C%87%E5%8D%97.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">WSAVA疼痛識別評估和治療指南</a></li>
+                        <li>• <a href="https://www.royalcanin.com/tw/cats" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">法國皇家 Royal Canin</a></li>
+                        <li>• <a href="https://emilyntu.com/post/category/blog/cat-parenting-101/" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">獸醫Emily 新手養貓照護</a></li>
+                        <li>• <a href="https://emilyntu.com/post/category/blog/senior-cat-care/" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">獸醫Emily 中高齡貓咪照護</a></li>
+                        <li>• <a href="https://www.kdcat.org.tw/kdincats" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">台灣腎貓協會</a></li>
+                    </ul>
+                </div>
+
+                <!-- AI貓咪身體報告資料生成觸發區 -->
+                <div class="space-y-4">
+                    <h2 class="text-xl font-bold theme-text-accent">📜 AI貓咪身體報告資料生成</h2>
+
+                    <div class="p-3.5 rounded-xl bg-rose-600/10 border border-rose-700/30 text-xs sm:text-sm font-bold text-rose-950">
+                        ※AI資料僅供參考，建議各位飼主先攜帶貓皇至信任的獸醫院進行更專業完善的治療。
+                    </div>
+
+                    <div class="flex justify-center sm:justify-start">
+                        <button type="button" id="btn-generate-ai-report" onclick="generateAiHealthReport()" class="btn-imperial px-8 py-3.5 rounded-2xl font-bold text-base sm:text-lg shadow-lg flex items-center gap-2">
+                            <span>🏮 整合六卷起居資料・生成貓皇異常重點報告</span>
+                        </button>
+                    </div>
+
+                    <!-- 生成結果奏摺顯示區 -->
+                    <div id="ai-report-container" class="hidden p-6 rounded-2xl border-2 theme-border bg-amber-50/95 space-y-4">
+                        <div class="flex items-center justify-between border-b border-amber-900/20 pb-3">
+                            <span class="text-xl font-bold theme-text-accent">🏮 微臣呈上：貓皇身體異常重點與照護諫言奏摺</span>
+                        </div>
+                        <div id="ai-report-output" class="text-sm sm:text-base leading-relaxed whitespace-pre-wrap"></div>
+                        <div class="p-3.5 rounded-xl bg-rose-600/10 border border-rose-700/30 text-xs sm:text-sm font-bold text-rose-950">
+                            ※AI資料僅供參考，建議各位飼主先攜帶貓皇至信任的獸醫院進行更專業完善的治療。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 【關於我們】 -->
+        <!-- ===================================================================== -->
+        <section id="page-about" class="page-view hidden space-y-8">
+            <div class="theme-card rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto">
+                <div class="w-28 h-28 sm:w-36 sm:h-36 mx-auto mb-6 win-frame win-circle shadow-lg">
+                    <div class="w-full h-full win-circle overflow-hidden bg-white">
+                        <img src="https://img.ai365.fans/artworks/5c257ec3-35ec-493f-84b9-3dc26a5dca9e/py9tjzc04j.jpg"
+                             alt="貓皇起居注品牌徽章"
+                             onerror="this.src='https://placehold.co/200x200/88ABDA/FFFFFF?text=貓皇起居注'"
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl font-bold theme-text-accent mb-6">🏯 關於「貓皇起居注」</h1>
+                <p class="text-lg sm:text-2xl leading-loose font-bold max-w-2xl mx-auto">
+                    「貓皇起居注」為東方古典宮廷美學，致力於為每位愛貓皇的史官打造優雅、直覺且專業的貓咪日常與健康紀錄工具。讓各位史官能透過自己的紀錄掌握貓皇的龍體狀況。
+                </p>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 【全域本機資料儲存管理面板 (每頁底部皆可方便控管 LocalStorage 記住與清除)】 -->
+        <!-- ===================================================================== -->
+        <section class="theme-card rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">🔐</span>
+                        <h2 class="text-base sm:text-lg font-bold theme-text-accent">史冊本機儲存（Local Storage）自主控管</h2>
+                        <span id="storage-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-700 text-white">已啟用本機記憶</span>
+                    </div>
+                    <!-- 20字以內安全性及注意事項註解 -->
+                    <p class="text-xs font-bold text-amber-900">⚠️ 註解：僅存於本機，共用設備請清除防外洩。</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="enableLocalStorageSave()" class="btn-imperial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold">
+                        💾 明確記住資料
+                    </button>
+                    <button type="button" onclick="openConfirmModal('clearAllData')" class="bg-rose-700 hover:bg-rose-800 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                        🗑️ 清除本機資料與金鑰
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 頁尾 (Footer) ==================== -->
+    <footer class="theme-card border-t-2 border-x-0 border-b-0 rounded-t-3xl mt-10 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-3">
+                <img src="https://img.ai365.fans/artworks/5c257ec3-35ec-493f-84b9-3dc26a5dca9e/py9tjzc04j.jpg"
+                     alt="貓皇起居注頁尾Logo"
+                     onerror="this.src='https://placehold.co/60x60/2E59A7/FFFFFF?text=貓'"
+                     class="w-8 h-8 rounded-full border theme-border object-cover">
+                <span class="font-bold">© 2026 貓皇起居注 版權所有｜皇家御用貓咪健康史冊</span>
+            </div>
+            <div class="flex items-center gap-6 font-bold">
+                <button type="button" onclick="openPrivacyModal()" class="hover:underline theme-text-accent">隱私權政策</button>
+                <button type="button" onclick="navigateTo('about')" class="hover:underline theme-text-accent">關於我們</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 自訂互動對話框 (取代 alert / confirm) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="theme-card rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-4 shadow-2xl">
+            <h3 id="modal-title" class="text-xl font-bold theme-text-accent">系統提示</h3>
+            <p id="modal-body" class="text-sm sm:text-base leading-relaxed whitespace-pre-line"></p>
+            <div id="modal-actions" class="flex justify-end gap-3 pt-2"></div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 貓皇起居注 - 核心資料庫、驗證、圖表與安全控管
+         * 註解：嚴格不在首頁載入 Gemini AI，絕不在程式碼寫死任何 API Key。
+         */
+
+        // ==================== 靜態字典定義 ====================
+        // 貓咪品種列表 (完整收錄指定清單)
+        const CAT_BREEDS = [
+            "峇里貓", "波斯貓", "英國長毛貓", "西伯利亞貓", "伯曼貓", "土耳其安哥拉貓", "土耳其梵貓",
+            "賽爾凱克捲毛貓", "威爾斯貓", "布偶貓", "拉邦貓", "挪威森林貓", "日本短尾貓", "柯尼斯捲毛貓",
+            "梵貓", "沙特爾貓", "涅瓦河假面貓", "異國短毛貓", "索馬利貓", "緬因貓", "蘇格蘭摺耳貓",
+            "蘇格蘭直耳貓", "襤褸貓", "阿比西尼亞貓", "亞洲貓", "俄羅斯藍貓", "北美洲短毛貓",
+            "千島短尾貓", "哈瓦那棕貓", "唐斯芬克斯貓", "埃及貓", "塞席爾貓", "孟加拉貓", "孟買貓",
+            "彼得禿貓", "德國捲毛貓", "德文捲毛貓", "斯芬克斯貓", "新加坡貓", "暹羅貓", "曼島貓",
+            "曼赤肯貓", "東奇尼貓", "東方短毛貓", "柯尼斯捲毛貓", "歐西貓", "波米拉貓", "泰國暹羅貓",
+            "澳洲霧貓", "科拉特貓", "緬甸貓", "肯亞貓", "英國短毛貓", "鑽石眼貓", "雪鞋貓", "米克斯"
+        ];
+
+        // BCS 1~9 分描述
+        const BCS_OPTIONS = [
+            { score: 1, desc: "短毛貓在肉眼下方可見肋骨突出，觸診不到脂肪，腹部嚴重凹陷。可輕易觸診到腰椎與腸骨翼。" },
+            { score: 2, desc: "短毛貓在肉眼下可見肋骨突出，腰椎明顯。腹部明顯限制，觸診小於脂肪。" },
+            { score: 3, desc: "可輕易觸診到極少量腰部脂肪覆蓋的肋骨，脊椎骨明顯，肋骨後方可見腰身。" },
+            { score: 4, desc: "可觸診至極少量脂肪覆蓋的肋骨，肋骨後方可見腰身，腹部稍稍微迷你，沒有腹部脂肪墊。" },
+            { score: 5, desc: "比例良好，肋骨後可見腰身，可輕易觸診到由極少量脂肪復蓋的肋骨，少量腹部脂肪墊。" },
+            { score: 6, desc: "可觸診至由少量脂肪覆蓋的肋骨。可見腰身與腹部脂肪墊但不明顯。腹部無限制。" },
+            { score: 7, desc: "肋骨不易被觸診到，中部中等程度脂肪及不明顯的腰身。腹部明顯較圓，並有中等程度的脂肪墊。" },
+            { score: 8, desc: "觸診小於肋骨，脂肪過多。腰身缺乏。腹部明顯較圓且可見突出的腹部脂肪墊。有脂肪支撐在腰椎部位。" },
+            { score: 9, desc: "觸診不到肋骨並有嚴重過量的脂肪脂肪。脂肪支撐在腰椎部位、臉部及四肢，腹圍膨大，沒有腰身，大量的脂肪脂肪。" }
+        ];
+
+        // MCS 肌肉狀態描述
+        const MCS_OPTIONS = [
+            { status: "正常肌肉", desc: "脊椎腰椎兩側、頭骨顳部、肩胛骨與骨盆腸骨翼，肌肉按壓觸感飽滿，脊椎棘突不明顯。" },
+            { status: "輕度肌肉流失", desc: "脊椎腰椎兩側、頭骨顳部，按壓觸感肌肉量稍減，肩胛骨與骨盆腸骨翼略凹陷，脊椎棘突不明顯。" },
+            { status: "中度肌肉流失", desc: "脊椎腰椎兩側、頭骨顳部、肩胛骨、骨盆腸骨翼，按壓觸感肌肉量減少，稍微可觸摸到骨頭、脊椎棘突略為明顯。" },
+            { status: "重度肌肉流失", desc: "脊椎腰椎兩側、頭骨顳部、肩胛骨、骨盆腸骨翼，脊椎棘突明顯，多處明顯骨感，骨頭線條明顯，按壓觸感肌肉量明顯減少、輕易可觸摸到骨頭。" }
+        ];
+
+        // AllerSpot® DC72 十二大類過敏原
+        const ALLERGY_CATEGORIES = [
+            { cat: "塵蟎類", items: ["熱帶無爪蟎", "粗足粉蟎", "粉塵蟎", "屋塵蟎", "腐食酪蟎"] },
+            { cat: "黴菌／細菌類", items: ["芽枝黴菌", "白色念珠菌", "交錯黴菌", "金黃色葡萄球菌", "皮屑芽孢菌", "煙色麴菌", "青黴菌"] },
+            { cat: "昆蟲／蛛形綱", items: ["蛾", "壁蝨", "蚊子", "跳蚤", "蟑螂"] },
+            { cat: "花粉類", items: ["尤加利樹", "早熟禾", "刺莧草", "羊蹄草", "豬草", "相思樹", "百慕達草", "構樹"] },
+            { cat: "毛屑類", items: ["鳥羽", "牛毛皮屑", "羊毛皮屑", "貓毛／狗毛"] },
+            { cat: "奶蛋類", items: ["起司", "蛋白", "蛋黃", "牛奶"] },
+            { cat: "酵母類", items: ["啤酒酵母", "麵包酵母"] },
+            { cat: "肉類", items: ["鴨肉／鴨肝", "羊肉", "牛肉", "雞肉／雞肝", "火雞肉", "豬肉"] },
+            { cat: "海鮮類", items: ["蟹", "蝦", "鯖魚", "沙丁魚", "鯷魚", "鱈魚", "鮭魚", "鮪魚"] },
+            { cat: "水果蔬菜類", items: ["胡蘿蔔", "馬鈴薯", "玉米", "地瓜", "南瓜", "花椰菜", "高麗菜", "豌豆夾", "番茄", "海帶"] },
+            { cat: "穀類／核果類", items: ["黃豆", "花生", "小麥", "米飯"] },
+            { cat: "其他", items: ["亞麻仁"] }
+        ];
+
+        // 核心疫苗與非核心疫苗清單
+        const CORE_VACCINES = [
+            { id: "v_panleukopenia", label: "1.貓瘟疫苗", note: "（請填廠牌及是否為無佐劑）" },
+            { id: "v_rhinotracheitis", label: "2.貓鼻氣管炎疫苗", note: "（請填廠牌及是否為無佐劑）" },
+            { id: "v_calicivirus", label: "3.貓卡里西病疫苗", note: "（請填廠牌及是否為無佐劑）" },
+            { id: "v_rabies", label: "4.貓狂犬病疫苗", note: "" }
+        ];
+
+        const NONCORE_VACCINES = [
+            { id: "v_chlamydia", label: "1.貓披衣菌肺炎疫苗", note: "" },
+            { id: "v_felv", label: "2.貓白血病疫苗", note: "" }
+        ];
+
+        // ==================== 狀態管理與 LocalStorage 控管 ====================
+        const STORAGE_KEYS = {
+            DATA: 'imperial_cat_chronicle_v2',
+            API_KEY: 'imperial_cat_gemini_key_v2',
+            PERSIST: 'imperial_cat_persist_v2'
+        };
+
+        let appState = {
+            theme: 'qinglong',
+            allowPersist: true,
+            profile: null,
+            diet: [],
+            health: [],
+            allergies: [],
+            deworms: [],
+            vaccines: [],
+            clinics: [],
+            surgeries: []
+        };
+
+        let sessionApiKey = '';
+        let foodChartInstance = null;
+        let waterChartInstance = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initStorage();
+            setTheme(appState.theme, false);
+            buildDynamicForms();
+            setDefaultDates();
+            bindEventsAndValidation();
+            renderAll();
+            updateStorageUI();
+            updateApiKeyUI();
+            initScrollObserver();
+        });
+
+        function initStorage() {
+            try {
+                const pref = localStorage.getItem(STORAGE_KEYS.PERSIST);
+                if (pref === 'false') {
+                    appState.allowPersist = false;
+                } else {
+                    const raw = localStorage.getItem(STORAGE_KEYS.DATA);
+                    if (raw) {
+                        appState = { ...appState, ...JSON.parse(raw), allowPersist: true };
+                    }
+                }
+                const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
+                if (savedKey) {
+                    sessionApiKey = savedKey;
+                    const keyInput = document.getElementById('gemini-api-key');
+                    if (keyInput) keyInput.value = savedKey;
+                }
+            } catch (e) {
+                console.warn('本機儲存讀取異常，使用記憶體暫存模式。');
+            }
+        }
+
+        function syncStorage() {
+            if (!appState.allowPersist) return;
+            try {
+                const { allowPersist, ...toSave } = appState;
+                localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(toSave));
+            } catch (e) {
+                showToast('本機儲存空間受限（建議縮小照片尺寸），資料暫存於本次瀏覽。', 'error');
+            }
+        }
+
+        function enableLocalStorageSave() {
+            appState.allowPersist = true;
+            localStorage.setItem(STORAGE_KEYS.PERSIST, 'true');
+            syncStorage();
+            updateStorageUI();
+            showToast('已明確開啟本機記憶，起居史冊將保存於此瀏覽器。', 'success');
+        }
+
+        function executeClearAllData() {
+            try {
+                localStorage.removeItem(STORAGE_KEYS.DATA);
+                localStorage.removeItem(STORAGE_KEYS.API_KEY);
+                localStorage.setItem(STORAGE_KEYS.PERSIST, 'false');
+            } catch (e) {}
+            sessionApiKey = '';
+            const keyInput = document.getElementById('gemini-api-key');
+            if (keyInput) keyInput.value = '';
+
+            appState = {
+                theme: appState.theme,
+                allowPersist: false,
+                profile: null,
+                diet: [],
+                health: [],
+                allergies: [],
+                deworms: [],
+                vaccines: [],
+                clinics: [],
+                surgeries: []
+            };
+            renderAll();
+            updateStorageUI();
+            updateApiKeyUI();
+            closeModal();
+            showToast('已徹底清除本機所有資料與 API Key！', 'success');
+        }
+
+        function updateStorageUI() {
+            const badge = document.getElementById('storage-status-badge');
+            if (!badge) return;
+            if (appState.allowPersist) {
+                badge.textContent = '已啟用本機記憶';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-700 text-white';
+            } else {
+                badge.textContent = '僅本次暫存（不寫入本機）';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-700 text-white';
+            }
+        }
+
+        // Google Gemini API Key 明確記住與清除
+        function saveApiKeyChoice(remember) {
+            const val = document.getElementById('gemini-api-key').value.trim();
+            if (!val) {
+                showToast('請先輸入您的 Gemini API Key。', 'error');
+                return;
+            }
+            sessionApiKey = val;
+            if (remember) {
+                localStorage.setItem(STORAGE_KEYS.API_KEY, val);
+                showToast('已明確記住金鑰於本機儲存。', 'success');
+            } else {
+                localStorage.removeItem(STORAGE_KEYS.API_KEY);
+                showToast('金鑰僅暫存於本次分頁，關閉即銷毀。', 'success');
+            }
+            updateApiKeyUI();
+        }
+
+        function clearApiKey() {
+            sessionApiKey = '';
+            document.getElementById('gemini-api-key').value = '';
+            localStorage.removeItem(STORAGE_KEYS.API_KEY);
+            updateApiKeyUI();
+            showToast('已清除 Google Gemini API Key 金鑰！', 'success');
+        }
+
+        function updateApiKeyUI() {
+            const el = document.getElementById('apikey-status');
+            if (!el) return;
+            if (localStorage.getItem(STORAGE_KEYS.API_KEY)) {
+                el.textContent = '目前金鑰狀態：已明確記住於本機（可隨時點擊清除金鑰）';
+                el.className = 'text-xs font-bold text-emerald-800';
+            } else if (sessionApiKey) {
+                el.textContent = '目前金鑰狀態：僅本次分頁暫存（重整即清除）';
+                el.className = 'text-xs font-bold text-amber-800';
+            } else {
+                el.textContent = '目前金鑰狀態：未設定金鑰（安全無殘留）';
+                el.className = 'text-xs font-bold opacity-80';
+            }
+        }
+
+        // ==================== 四象色系與多頁式導航 ====================
+        function setTheme(theme, save = true) {
+            document.documentElement.setAttribute('data-theme', theme);
+            appState.theme = theme;
+            if (save) syncStorage();
+            document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+                if (btn.getAttribute('data-theme-btn') === theme) {
+                    btn.classList.add('btn-imperial', 'shadow-sm');
+                } else {
+                    btn.classList.remove('btn-imperial', 'shadow-sm');
+                }
+            });
+            if (!document.getElementById('page-diet').classList.contains('hidden')) {
+                renderDietCharts();
+            }
+        }
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('data-nav') === pageId) {
+                    link.classList.add('btn-imperial');
+                } else {
+                    link.classList.remove('btn-imperial');
+                }
+            });
+            document.getElementById('mobile-menu').classList.add('hidden');
+            if (pageId === 'diet') {
+                setTimeout(renderDietCharts, 50);
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function scrollCarousel(dir) {
+            const c = document.getElementById('feature-carousel');
+            if (c) c.scrollBy({ left: dir * 300, behavior: 'smooth' });
+        }
+
+        // ==================== 動態建構複雜表單選項 ====================
+        function buildDynamicForms() {
+            // 1. 填充品種下拉選單
+            const breedSelect = document.getElementById('cat-breed');
+            CAT_BREEDS.forEach(b => {
+                const opt = document.createElement('option');
+                opt.value = b;
+                opt.textContent = b;
+                breedSelect.appendChild(opt);
+            });
+
+            // 2. 填充 BCS & MCS 選單 (第一頁御容 & 第三頁龍體日誌)
+            ['profile-bcs-select', 'health-bcs-select'].forEach(id => {
+                const sel = document.getElementById(id);
+                BCS_OPTIONS.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.score;
+                    opt.textContent = item.desc;
+                    sel.appendChild(opt);
+                });
+            });
+
+            ['profile-mcs-select', 'health-mcs-select'].forEach(id => {
+                const sel = document.getElementById(id);
+                MCS_OPTIONS.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.status;
+                    opt.textContent = item.desc;
+                    sel.appendChild(opt);
+                });
+            });
+
+            // 3. 建構第二頁「御膳日誌」早膳、午膳、晚膳三欄
+            const meals = [
+                { key: 'morning', title: '🌅 貓皇早膳' },
+                { key: 'noon', title: '☀️ 貓皇午膳' },
+                { key: 'evening', title: '🌙 貓皇晚膳' }
+            ];
+            const mealsContainer = document.getElementById('meals-form-container');
+            mealsContainer.innerHTML = meals.map(m => `
+                <div class="p-5 rounded-2xl bg-black/5 border theme-border space-y-3">
+                    <h3 class="text-lg font-bold theme-text-accent border-b border-black/10 pb-2">${m.title}</h3>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">用膳時間</label>
+                        <input type="time" id="meal-${m.key}-time" class="w-full px-3 py-2 rounded-xl border theme-border bg-white text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">乾糧名稱</label>
+                        <input type="text" id="meal-${m.key}-dryName" placeholder="乾糧品牌/口味" class="w-full px-3 py-2 rounded-xl border theme-border bg-white text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">乾糧份量 (g)</label>
+                            <input type="number" id="meal-${m.key}-dryGiven" min="0" max="1000" step="1" placeholder="0" class="w-full px-3 py-2 rounded-xl border theme-border bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">實際吃完份量 (g)</label>
+                            <input type="number" id="meal-${m.key}-dryEaten" min="0" max="1000" step="1" placeholder="0" class="w-full px-3 py-2 rounded-xl border theme-border bg-white text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">罐頭</label>
+                        <input type="text" id="meal-${m.key}-canName" placeholder="罐頭品牌/口味" class="w-full px-3 py-2 rounded-xl border theme-border bg-white text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">罐頭份量 (g)</label>
+                            <input type="number" id="meal-${m.key}-canGiven" min="0" max="1000" step="1" placeholder="0" class="w-full px-3 py-2 rounded-xl border theme-border bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">實際吃完份量 (g)</label>
+                            <input type="number" id="meal-${m.key}-canEaten" min="0" max="1000" step="1" placeholder="0" class="w-full px-3 py-2 rounded-xl border theme-border bg-white text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">飲水量（含湯罐） (ml)</label>
+                        <input type="number" id="meal-${m.key}-water" min="0" max="2000" step="1" placeholder="0" class="w-full px-3 py-2 rounded-xl border theme-border bg-white text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">零食</label>
+                        <input type="text" id="meal-${m.key}-snack" placeholder="肉泥/凍乾等" class="w-full px-3 py-2 rounded-xl border theme-border bg-white text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">保健食品</label>
+                        <input type="text" id="meal-${m.key}-supp" placeholder="離胺酸/益生菌/魚油" class="w-full px-3 py-2 rounded-xl border theme-border bg-white text-sm">
+                    </div>
+                </div>
+            `).join('');
+
+            // 4. 建構第四頁「貓皇過敏」十二大類核取方塊
+            const allergyGrid = document.getElementById('allergy-categories-grid');
+            allergyGrid.innerHTML = ALLERGY_CATEGORIES.map(group => `
+                <div class="p-4 rounded-2xl bg-black/5 border theme-border space-y-2">
+                    <h3 class="font-bold text-base theme-text-accent border-b border-black/10 pb-1">${group.cat}</h3>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        ${group.items.map(item => `
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border theme-border text-xs sm:text-sm cursor-pointer hover:bg-amber-50">
+                                <input type="checkbox" name="allergy-item" value="${group.cat}：${item}" class="allergy-checkbox rounded">
+                                <span>${item}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // 5. 建構第五頁「核心疫苗」與「非核心疫苗」輸入卡片
+            document.getElementById('core-vaccines-container').innerHTML = CORE_VACCINES.map(v => renderVaccineFieldHTML(v)).join('');
+            document.getElementById('noncore-vaccines-container').innerHTML = NONCORE_VACCINES.map(v => renderVaccineFieldHTML(v)).join('');
+        }
+
+        function renderVaccineFieldHTML(v) {
+            return `
+                <div class="p-4 rounded-xl bg-white border theme-border space-y-2.5">
+                    <label class="block text-sm font-bold theme-text-accent">${v.label}${v.note}</label>
+                    <input type="text" id="${v.id}-brand" placeholder="${v.note ? '請填廠牌及是否為無佐劑' : '請填寫疫苗廠牌'}"
+                           class="w-full px-3 py-2 rounded-lg border theme-border bg-black/5 text-sm">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">預定施打日期</label>
+                            <input type="date" id="${v.id}-plan" class="w-full px-2.5 py-1.5 rounded-lg border theme-border bg-white text-xs sm:text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">施打日期</label>
+                            <input type="date" id="${v.id}-actual" class="w-full px-2.5 py-1.5 rounded-lg border theme-border bg-white text-xs sm:text-sm">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setDefaultDates() {
+            const today = new Date().toISOString().split('T')[0];
+            const month = today.slice(0, 7);
+            ['diet-date', 'health-date', 'deworm-date', 'clinic-date', 'surgery-date'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && !el.value) el.value = today;
+            });
+            ['diet-chart-month-1', 'diet-chart-month-2'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && !el.value) el.value = month;
+            });
+        }
+
+        // ==================== 互動邏輯與即時表單驗證 ====================
+        function calculateCatAge(birthdayStr) {
+            if (!birthdayStr) return '';
+            const birth = new Date(birthdayStr);
+            const now = new Date();
+            if (birth > now) return '生日不可晚於今日';
+            let years = now.getFullYear() - birth.getFullYear();
+            let months = now.getMonth() - birth.getMonth();
+            if (now.getDate() < birth.getDate()) months--;
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            return `${years} 歲 ${months} 個月`;
+        }
+
+        function updateBcsUI(scoreVal, displayId, adviceId, mode) {
+            const disp = document.getElementById(displayId);
+            const adv = document.getElementById(adviceId);
+            const score = parseInt(scoreVal, 10);
+            if (!score) {
+                disp.textContent = '-- 分';
+                adv.classList.add('hidden');
+                return;
+            }
+            disp.textContent = `${score} 分`;
+            adv.classList.remove('hidden');
+
+            if (mode === 'profile') {
+                // 第一頁邏輯：小於4 / 等於4、5 / 大於5
+                if (score < 4) {
+                    adv.textContent = '💬 微臣諫言，貓皇日理萬機，請好好調養龍體。';
+                    adv.className = 'p-3.5 rounded-xl font-bold text-sm sm:text-base border bg-amber-100 border-amber-600 text-amber-950';
+                } else if (score === 4 || score === 5) {
+                    adv.textContent = '🎉 吾皇萬歲萬萬歲。';
+                    adv.className = 'p-3.5 rounded-xl font-bold text-sm sm:text-base border bg-emerald-100 border-emerald-600 text-emerald-950';
+                } else {
+                    adv.textContent = '⚠️ 微臣斗膽稟報貓皇，該注意龍體了。';
+                    adv.className = 'p-3.5 rounded-xl font-bold text-sm sm:text-base border bg-rose-100 border-rose-600 text-rose-950';
+                }
+            } else {
+                // 第三頁邏輯：小於5 / 等於5 / 大於5
+                if (score < 5) {
+                    adv.textContent = '💬 微臣諫言，貓皇日理萬機，請好好調養龍體。';
+                    adv.className = 'p-3.5 rounded-xl font-bold text-sm sm:text-base border bg-amber-100 border-amber-600 text-amber-950';
+                } else if (score === 5) {
+                    adv.textContent = '🎉 吾皇萬歲萬萬歲。';
+                    adv.className = 'p-3.5 rounded-xl font-bold text-sm sm:text-base border bg-emerald-100 border-emerald-600 text-emerald-950';
+                } else {
+                    adv.textContent = '⚠️ 微臣斗膽稟報貓皇，該注意龍體了。';
+                    adv.className = 'p-3.5 rounded-xl font-bold text-sm sm:text-base border bg-rose-100 border-rose-600 text-rose-950';
+                }
+            }
+        }
+
+        function validateField(input) {
+            const errorEl = input.parentElement?.querySelector('.error-msg');
+            let msg = '';
+            if (input.hasAttribute('required') && !input.value.trim()) {
+                msg = '此為必填欄位，請完整填寫。';
+            } else if (input.type === 'number' && input.value !== '') {
+                const v = parseFloat(input.value);
+                if (isNaN(v)) msg = '僅限填寫有效數字。';
+                else if (input.min && v < parseFloat(input.min)) msg = `數值不可小於 ${input.min}。`;
+                else if (input.max && v > parseFloat(input.max)) msg = `數值不可大於 ${input.max}。`;
+            }
+
+            if (msg) {
+                input.classList.add('border-rose-600');
+                if (errorEl) {
+                    errorEl.textContent = `⚠️ ${msg}`;
+                    errorEl.classList.remove('hidden');
+                }
+                return false;
+            } else {
+                input.classList.remove('border-rose-600');
+                if (errorEl) {
+                    errorEl.textContent = '';
+                    errorEl.classList.add('hidden');
+                }
+                return true;
+            }
+        }
+
+        function validateForm(form) {
+            let valid = true;
+            form.querySelectorAll('input, select, textarea').forEach(el => {
+                if (!validateField(el)) valid = false;
+            });
+            return valid;
+        }
+
+        function bindEventsAndValidation() {
+            // 即時輸入驗證
+            document.querySelectorAll('input, select, textarea').forEach(el => {
+                el.addEventListener('input', () => validateField(el));
+                el.addEventListener('change', () => validateField(el));
+            });
+
+            // 生日自動算年齡
+            document.getElementById('cat-birthday').addEventListener('change', (e) => {
+                document.getElementById('cat-age').value = calculateCatAge(e.target.value);
+            });
+
+            // 結紮有/無切換結紮日期必填
+            document.getElementById('cat-neutered').addEventListener('change', (e) => {
+                const isNeutered = e.target.value === '有';
+                const dateInput = document.getElementById('cat-neutered-date');
+                const star = document.getElementById('neutered-req-star');
+                if (isNeutered) {
+                    dateInput.setAttribute('required', 'required');
+                    star.classList.remove('hidden');
+                } else {
+                    dateInput.removeAttribute('required');
+                    dateInput.value = '';
+                    star.classList.add('hidden');
+                    validateField(dateInput);
+                }
+            });
+
+            // 貓咪御照上傳壓縮預覽
+            document.getElementById('cat-photo-input').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const maxSide = 320;
+                        const scale = Math.min(maxSide / img.width, maxSide / img.height, 1);
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                        document.getElementById('cat-photo-preview').src = dataUrl;
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // BCS / MCS 聯動顯示
+            document.getElementById('profile-bcs-select').addEventListener('change', (e) => {
+                updateBcsUI(e.target.value, 'profile-bcs-score-display', 'profile-bcs-advice', 'profile');
+            });
+            document.getElementById('profile-mcs-select').addEventListener('change', (e) => {
+                document.getElementById('profile-mcs-status-display').textContent = e.target.value || '尚未選擇';
+            });
+
+            document.getElementById('health-bcs-select').addEventListener('change', (e) => {
+                updateBcsUI(e.target.value, 'health-bcs-score-display', 'health-bcs-advice', 'health');
+            });
+            document.getElementById('health-mcs-select').addEventListener('change', (e) => {
+                document.getElementById('health-mcs-status-display').textContent = e.target.value || '尚未選擇';
+            });
+
+            // 第一頁：貓皇御容送出
+            document.getElementById('form-profile').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!validateForm(e.target)) {
+                    showToast('請檢查御容表單必填欄位。', 'error');
+                    return;
+                }
+                const bday = document.getElementById('cat-birthday').value;
+                appState.profile = {
+                    photo: document.getElementById('cat-photo-preview').src,
+                    name: document.getElementById('cat-name').value.trim(),
+                    birthday: bday,
+                    age: calculateCatAge(bday),
+                    gender: document.getElementById('cat-gender').value || '未填寫',
+                    weight: document.getElementById('cat-weight').value || '',
+                    blood: document.getElementById('cat-blood').value,
+                    neutered: document.getElementById('cat-neutered').value,
+                    neuteredDate: document.getElementById('cat-neutered-date').value || '無',
+                    breed: document.getElementById('cat-breed').value || '未填寫',
+                    bcs: parseInt(document.getElementById('profile-bcs-select').value, 10),
+                    mcs: document.getElementById('profile-mcs-select').value,
+                    color: document.getElementById('cat-color').value.trim() || '未填寫',
+                    features: document.getElementById('cat-features').value.trim() || '未填寫'
+                };
+                syncStorage();
+                renderProfile();
+                showToast('貓皇御容冊已成功頒旨存檔！', 'success');
+            });
+
+            // 第二頁：御膳日誌送出
+            document.getElementById('form-diet').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!validateForm(e.target)) {
+                    showToast('請填寫御膳日期。', 'error');
+                    return;
+                }
+                const readMeal = (k) => ({
+                    time: document.getElementById(`meal-${k}-time`).value,
+                    dryName: document.getElementById(`meal-${k}-dryName`).value.trim(),
+                    dryGiven: parseFloat(document.getElementById(`meal-${k}-dryGiven`).value) || 0,
+                    dryEaten: parseFloat(document.getElementById(`meal-${k}-dryEaten`).value) || 0,
+                    canName: document.getElementById(`meal-${k}-canName`).value.trim(),
+                    canGiven: parseFloat(document.getElementById(`meal-${k}-canGiven`).value) || 0,
+                    canEaten: parseFloat(document.getElementById(`meal-${k}-canEaten`).value) || 0,
+                    water: parseFloat(document.getElementById(`meal-${k}-water`).value) || 0,
+                    snack: document.getElementById(`meal-${k}-snack`).value.trim(),
+                    supp: document.getElementById(`meal-${k}-supp`).value.trim()
+                });
+
+                const record = {
+                    id: Date.now(),
+                    date: document.getElementById('diet-date').value,
+                    morning: readMeal('morning'),
+                    noon: readMeal('noon'),
+                    evening: readMeal('evening')
+                };
+                appState.diet.unshift(record);
+                syncStorage();
+                renderDiet();
+                renderDietCharts();
+                showToast('今日三膳日誌已成功登錄！', 'success');
+            });
+
+            // 月份選擇器變更更新圖表
+            document.getElementById('diet-chart-month-1').addEventListener('change', (e) => {
+                document.getElementById('diet-chart-month-2').value = e.target.value;
+                renderDietCharts();
+            });
+            document.getElementById('diet-chart-month-2').addEventListener('change', (e) => {
+                document.getElementById('diet-chart-month-1').value = e.target.value;
+                renderDietCharts();
+            });
+
+            // 第三頁：龍體日誌送出
+            document.getElementById('form-health').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!validateForm(e.target)) {
+                    showToast('請檢查龍體日誌必填與數字欄位。', 'error');
+                    return;
+                }
+                const rec = {
+                    id: Date.now(),
+                    date: document.getElementById('health-date').value,
+                    weight: parseFloat(document.getElementById('health-weight').value),
+                    temp: parseFloat(document.getElementById('health-temp').value),
+                    poopShape: document.getElementById('health-poop-shape').value,
+                    poopColor: document.getElementById('health-poop-color').value,
+                    urineVol: document.getElementById('health-urine-vol').value,
+                    urineBlood: document.getElementById('health-urine-blood').value,
+                    resp: document.getElementById('health-resp').value ? parseInt(document.getElementById('health-resp').value, 10) : null,
+                    heart: document.getElementById('health-heart').value ? parseInt(document.getElementById('health-heart').value, 10) : null,
+                    appearance: document.getElementById('health-appearance').value.trim(),
+                    activity: document.getElementById('health-activity').value.trim(),
+                    spirit: document.getElementById('health-spirit').value.trim(),
+                    vomit: document.getElementById('health-vomit').value.trim(),
+                    other: document.getElementById('health-other').value.trim(),
+                    bcs: parseInt(document.getElementById('health-bcs-select').value, 10),
+                    mcs: document.getElementById('health-mcs-select').value
+                };
+                appState.health.unshift(rec);
+                syncStorage();
+                renderHealth();
+                showToast('龍體請安日誌已成功登錄！', 'success');
+            });
+
+            // 第四頁：貓皇過敏勾選與送出
+            document.getElementById('allergy-categories-grid').addEventListener('change', () => {
+                const count = document.querySelectorAll('.allergy-checkbox:checked').length;
+                document.getElementById('allergy-selected-count').textContent = `目前已勾選 ${count} 項過敏原`;
+            });
+
+            document.getElementById('form-allergy').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const checked = Array.from(document.querySelectorAll('.allergy-checkbox:checked')).map(cb => cb.value);
+                appState.allergies = checked;
+                syncStorage();
+                renderAllergy();
+                showToast(`已更新貓皇過敏禁忌清冊（共 ${checked.length} 項）！`, 'success');
+            });
+
+            // 第五頁：驅蟲藥送出
+            document.getElementById('form-deworm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!validateForm(e.target)) return;
+                appState.deworms.unshift({
+                    id: Date.now(),
+                    name: document.getElementById('deworm-name').value.trim(),
+                    date: document.getElementById('deworm-date').value
+                });
+                syncStorage();
+                renderDeworm();
+                document.getElementById('deworm-name').value = '';
+                showToast('驅蟲藥紀錄已登錄！', 'success');
+            });
+
+            // 第五頁：疫苗送出
+            document.getElementById('form-vaccine').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const allVacs = [...CORE_VACCINES, ...NONCORE_VACCINES];
+                let added = 0;
+                allVacs.forEach(v => {
+                    const brand = document.getElementById(`${v.id}-brand`).value.trim();
+                    const plan = document.getElementById(`${v.id}-plan`).value;
+                    const actual = document.getElementById(`${v.id}-actual`).value;
+                    if (brand || plan || actual) {
+                        appState.vaccines.unshift({
+                            id: Date.now() + Math.random(),
+                            vaccineName: v.label,
+                            brand: brand || '未填寫廠牌',
+                            planDate: plan || '未定',
+                            actualDate: actual || '尚未施打'
+                        });
+                        document.getElementById(`${v.id}-brand`).value = '';
+                        document.getElementById(`${v.id}-plan`).value = '';
+                        document.getElementById(`${v.id}-actual`).value = '';
+                        added++;
+                    }
+                });
+                if (!added) {
+                    showToast('請至少填寫一項疫苗的廠牌或日期再儲存。', 'error');
+                    return;
+                }
+                syncStorage();
+                renderVaccine();
+                showToast(`已成功登錄 ${added} 筆疫苗施打紀錄！`, 'success');
+            });
+
+            // 第六頁：看診紀錄送出
+            document.getElementById('form-clinic').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!validateForm(e.target)) return;
+                appState.clinics.unshift({
+                    id: Date.now(),
+                    date: document.getElementById('clinic-date').value,
+                    hospital: document.getElementById('clinic-hospital').value.trim(),
+                    diagnosis: document.getElementById('clinic-diagnosis').value.trim(),
+                    advice: document.getElementById('clinic-advice').value.trim()
+                });
+                syncStorage();
+                renderClinic();
+                document.getElementById('clinic-diagnosis').value = '';
+                document.getElementById('clinic-advice').value = '';
+                showToast('看診紀錄已成功歸檔！', 'success');
+            });
+
+            // 第六頁：手術紀錄送出
+            document.getElementById('form-surgery').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!validateForm(e.target)) return;
+                appState.surgeries.unshift({
+                    id: Date.now(),
+                    date: document.getElementById('surgery-date').value,
+                    hospital: document.getElementById('surgery-hospital').value.trim(),
+                    diagnosis: document.getElementById('surgery-diagnosis').value.trim(),
+                    content: document.getElementById('surgery-content').value.trim() || '未特別填寫',
+                    advice: document.getElementById('surgery-advice').value.trim()
+                });
+                syncStorage();
+                renderSurgery();
+                document.getElementById('surgery-diagnosis').value = '';
+                document.getElementById('surgery-content').value = '';
+                document.getElementById('surgery-advice').value = '';
+                showToast('手術紀錄已成功歸檔！', 'success');
+            });
+        }
+
+        // ==================== 異常定義偵測邏輯 (第三頁 & 第七頁共用) ====================
+        function getHealthAbnormalities(rec) {
+            const issues = [];
+            if (rec.temp < 38 || rec.temp > 39.5) issues.push(`體溫異常 (${rec.temp}℃，正常38~39.5℃)`);
+            if (['水便', '軟便', '硬便', '羊便便'].includes(rec.poopShape)) issues.push(`便便形狀異常 (${rec.poopShape})`);
+            if (['橘黃', '灰色', '黑色', '白點色', '紅色'].includes(rec.poopColor)) issues.push(`便便顏色異常 (${rec.poopColor})`);
+            if (rec.urineVol === '少') issues.push('尿量過少');
+            if (rec.urineBlood === '是') issues.push('出現血尿');
+            if (rec.resp !== null && (rec.resp < 30 || rec.resp > 40)) issues.push(`呼吸頻率異常 (${rec.resp}次/分，正常30~40)`);
+            if (rec.heart !== null && (rec.heart < 120 || rec.heart > 180)) issues.push(`心跳速率異常 (${rec.heart}次/分，正常120~180)`);
+            if (rec.appearance) issues.push(`外觀特徵異常：${rec.appearance}`);
+            if (rec.activity) issues.push(`活動力異常：${rec.activity}`);
+            if (rec.spirit) issues.push(`精神力異常：${rec.spirit}`);
+            if (rec.vomit) issues.push(`嘔吐紀錄：${rec.vomit}`);
+            if (rec.other) issues.push(`其他異常行為：${rec.other}`);
+            return issues;
+        }
+
+        // ==================== 渲染所有資料與儀表板 ====================
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function deleteItem(key, id) {
+            appState[key] = appState[key].filter(x => x.id !== id);
+            syncStorage();
+            renderAll();
+            showToast('已從史冊刪除該筆紀錄。', 'success');
+        }
+
+        function renderAll() {
+            renderProfile();
+            renderDiet();
+            renderDietCharts();
+            renderHealth();
+            renderAllergy();
+            renderDeworm();
+            renderVaccine();
+            renderClinic();
+            renderSurgery();
+        }
+
+        function renderProfile() {
+            const card = document.getElementById('profile-dashboard-card');
+            const box = document.getElementById('profile-dashboard-content');
+            if (!appState.profile) {
+                card.classList.add('hidden');
+                return;
+            }
+            const p = appState.profile;
+            p.age = calculateCatAge(p.birthday); // 動態更新今日年齡
+
+            // 回填表單
+            document.getElementById('cat-photo-preview').src = p.photo;
+            document.getElementById('cat-name').value = p.name;
+            document.getElementById('cat-birthday').value = p.birthday;
+            document.getElementById('cat-age').value = p.age;
+            document.getElementById('cat-gender').value = p.gender === '未填寫' ? '' : p.gender;
+            document.getElementById('cat-weight').value = p.weight;
+            document.getElementById('cat-blood').value = p.blood;
+            document.getElementById('cat-neutered').value = p.neutered;
+            document.getElementById('cat-neutered-date').value = p.neuteredDate === '無' ? '' : p.neuteredDate;
+            document.getElementById('cat-breed').value = p.breed === '未填寫' ? '' : p.breed;
+            document.getElementById('profile-bcs-select').value = p.bcs;
+            updateBcsUI(p.bcs, 'profile-bcs-score-display', 'profile-bcs-advice', 'profile');
+            document.getElementById('profile-mcs-select').value = p.mcs;
+            document.getElementById('profile-mcs-status-display').textContent = p.mcs;
+            document.getElementById('cat-color').value = p.color === '未填寫' ? '' : p.color;
+            document.getElementById('cat-features').value = p.features === '未填寫' ? '' : p.features;
+
+            card.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="p-3 rounded-xl bg-black/5"><strong>御名：</strong>${escapeHTML(p.name)}</div>
+                <div class="p-3 rounded-xl bg-black/5"><strong>生日 / 年齡：</strong>${escapeHTML(p.birthday)}（${escapeHTML(p.age)}）</div>
+                <div class="p-3 rounded-xl bg-black/5"><strong>性別 / 品種：</strong>${escapeHTML(p.gender)}｜${escapeHTML(p.breed)}</div>
+                <div class="p-3 rounded-xl bg-black/5"><strong>體重 / 血型：</strong>${p.weight ? escapeHTML(p.weight) + ' kg' : '未填'}｜${escapeHTML(p.blood)}</div>
+                <div class="p-3 rounded-xl bg-black/5"><strong>結紮狀態：</strong>${escapeHTML(p.neutered)}（${escapeHTML(p.neuteredDate)}）</div>
+                <div class="p-3 rounded-xl bg-black/5"><strong>BCS / MCS：</strong>${p.bcs} 分｜${escapeHTML(p.mcs)}</div>
+                <div class="p-3 rounded-xl bg-black/5 sm:col-span-2 lg:col-span-3"><strong>毛色與特徵：</strong>毛色：${escapeHTML(p.color)}；特徵：${escapeHTML(p.features)}</div>
+            `;
+        }
+
+        function renderDiet() {
+            const list = document.getElementById('list-diet');
+            if (!appState.diet.length) {
+                list.innerHTML = '<p class="text-sm opacity-60 text-center py-6">尚無御膳日誌紀錄。</p>';
+                return;
+            }
+            list.innerHTML = appState.diet.map(d => {
+                const totalDryEaten = d.morning.dryEaten + d.noon.dryEaten + d.evening.dryEaten;
+                const totalCanEaten = d.morning.canEaten + d.noon.canEaten + d.evening.canEaten;
+                const totalWater = d.morning.water + d.noon.water + d.evening.water;
+                return `
+                    <div class="p-4 rounded-2xl bg-black/5 border theme-border flex flex-wrap justify-between items-center gap-2">
+                        <div>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full btn-sub-imperial mr-2">${escapeHTML(d.date)}</span>
+                            <span class="font-bold">實吃乾糧：${totalDryEaten}g｜實吃罐頭：${totalCanEaten}g｜總飲水：${totalWater}ml</span>
+                        </div>
+                        <button type="button" onclick="deleteItem('diet', ${d.id})" class="text-xs text-rose-700 font-bold hover:underline">刪除</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 御膳雙儀表板渲染 (Chart.js)
+        function renderDietCharts() {
+            const ctxFood = document.getElementById('chart-diet-food');
+            const ctxWater = document.getElementById('chart-diet-water');
+            if (!ctxFood || !ctxWater) return;
+
+            const selectedMonth = document.getElementById('diet-chart-month-1').value || new Date().toISOString().slice(0, 7);
+            const [y, m] = selectedMonth.split('-').map(Number);
+            const daysInMonth = new Date(y, m, 0).getDate();
+
+            const labels = [];
+            const givenArr = [];
+            const eatenArr = [];
+            const waterArr = [];
+            const recMinArr = [];
+            const recMaxArr = [];
+
+            // 取得最新體重 (優先龍體日誌，其次貓皇御容)
+            const latestWeight = appState.health[0]?.weight || parseFloat(appState.profile?.weight) || 4.0;
+            const minWater = Math.round(latestWeight * 40);
+            const maxWater = Math.round(latestWeight * 60);
+            document.getElementById('water-recommend-hint').textContent =
+                `目前依據體重 ${latestWeight} kg 計算，每日建議飲水量範圍：${minWater} ~ ${maxWater} ml（體重 × 40~60ml）`;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${selectedMonth}-${String(day).padStart(2, '0')}`;
+                labels.push(`${day}日`);
+                const dayRecords = appState.diet.filter(r => r.date === dateStr);
+                let given = 0, eaten = 0, water = 0;
+                dayRecords.forEach(r => {
+                    ['morning', 'noon', 'evening'].forEach(k => {
+                        given += (r[k].dryGiven || 0) + (r[k].canGiven || 0);
+                        eaten += (r[k].dryEaten || 0) + (r[k].canEaten || 0);
+                        water += (r[k].water || 0);
+                    });
+                });
+                givenArr.push(given);
+                eatenArr.push(eaten);
+                waterArr.push(water);
+                recMinArr.push(minWater);
+                recMaxArr.push(maxWater);
+            }
+
+            if (foodChartInstance) foodChartInstance.destroy();
+            foodChartInstance = new Chart(ctxFood, {
+                data: {
+                    labels,
+                    datasets: [
+                        {
+                            type: 'bar',
+                            label: '乾糧+罐頭每日總計份量 (g)',
+                            data: givenArr,
+                            backgroundColor: 'rgba(46, 89, 167, 0.55)',
+                            borderRadius: 6
+                        },
+                        {
+                            type: 'line',
+                            label: '乾糧+罐頭實際吃完份量 (g)',
+                            data: eatenArr,
+                            borderColor: '#B04552',
+                            backgroundColor: '#B04552',
+                            borderWidth: 2.5,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            if (waterChartInstance) waterChartInstance.destroy();
+            waterChartInstance = new Chart(ctxWater, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [
+                        {
+                            label: '每日總飲水量 (ml)',
+                            data: waterArr,
+                            backgroundColor: 'rgba(46, 223, 163, 0.75)',
+                            borderRadius: 6
+                        },
+                        {
+                            type: 'line',
+                            label: `建議飲水下限 (${minWater}ml)`,
+                            data: recMinArr,
+                            borderColor: '#5976BA',
+                            borderDash: [5, 5],
+                            pointRadius: 0
+                        },
+                        {
+                            type: 'line',
+                            label: `建議飲水上限 (${maxWater}ml)`,
+                            data: recMaxArr,
+                            borderColor: '#B04552',
+                            borderDash: [5, 5],
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        function renderHealth() {
+            const listAll = document.getElementById('list-health');
+            const listAbn = document.getElementById('list-health-abnormal');
+
+            if (!appState.health.length) {
+                listAll.innerHTML = '<p class="text-sm opacity-60 text-center py-6">尚無龍體請安紀錄。</p>';
+                listAbn.innerHTML = '<p class="text-sm opacity-70 text-center py-4">目前無異常紀錄，貓皇龍體安康。</p>';
+                return;
+            }
+
+            const abnormalItems = [];
+            listAll.innerHTML = appState.health.map(r => {
+                const issues = getHealthAbnormalities(r);
+                if (issues.length) abnormalItems.push({ date: r.date, issues });
+                return `
+                    <div class="p-4 rounded-2xl bg-black/5 border theme-border flex flex-wrap justify-between items-start gap-2">
+                        <div class="space-y-1 text-xs sm:text-sm">
+                            <div>
+                                <span class="font-bold px-2.5 py-0.5 rounded-full btn-sub-imperial mr-2">${escapeHTML(r.date)}</span>
+                                <span class="font-bold">體重 ${r.weight}kg｜體溫 ${r.temp}℃｜BCS ${r.bcs}分｜${escapeHTML(r.mcs)}</span>
+                            </div>
+                            <div>便便：${escapeHTML(r.poopShape)}（${escapeHTML(r.poopColor)}）｜尿量：${escapeHTML(r.urineVol)}（血尿：${escapeHTML(r.urineBlood)}）</div>
+                        </div>
+                        <button type="button" onclick="deleteItem('health', ${r.id})" class="text-xs text-rose-700 font-bold hover:underline">刪除</button>
+                    </div>
+                `;
+            }).join('');
+
+            if (!abnormalItems.length) {
+                listAbn.innerHTML = '<p class="text-sm text-emerald-800 font-bold text-center py-4">🎉 歷日皆無異常指標，吾皇萬歲萬萬歲！</p>';
+            } else {
+                listAbn.innerHTML = abnormalItems.map(a => `
+                    <div class="p-4 rounded-2xl bg-rose-500/10 border-2 border-rose-700/40">
+                        <div class="font-bold text-rose-900">📅 ${escapeHTML(a.date)} 異常項目：</div>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-rose-950 mt-1 space-y-0.5">
+                            ${a.issues.map(i => `<li>${escapeHTML(i)}</li>`).join('')}
+                        </ul>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderAllergy() {
+            // 同步勾選狀態
+            document.querySelectorAll('.allergy-checkbox').forEach(cb => {
+                cb.checked = appState.allergies.includes(cb.value);
+            });
+            document.getElementById('allergy-selected-count').textContent = `目前已勾選 ${appState.allergies.length} 項過敏原`;
+
+            const box = document.getElementById('list-allergy');
+            if (!appState.allergies.length) {
+                box.innerHTML = '<p class="text-sm opacity-60">目前尚未勾選任何過敏原。</p>';
+                return;
+            }
+            box.innerHTML = appState.allergies.map(a => `
+                <span class="px-3.5 py-1.5 rounded-full bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm">
+                    ⚠️ ${escapeHTML(a)}
+                </span>
+            `).join('');
+        }
+
+        function renderDeworm() {
+            const box = document.getElementById('list-deworm');
+            if (!appState.deworms.length) {
+                box.innerHTML = '<p class="text-sm opacity-60 text-center py-4">尚無驅蟲藥施打歷史紀錄。</p>';
+                return;
+            }
+            box.innerHTML = appState.deworms.map(d => `
+                <div class="p-3.5 rounded-xl bg-black/5 border theme-border flex justify-between items-center text-sm">
+                    <div>
+                        <span class="font-bold px-2.5 py-0.5 rounded-full btn-sub-imperial mr-2">${escapeHTML(d.date)}</span>
+                        <span class="font-bold">${escapeHTML(d.name)}</span>
+                    </div>
+                    <button type="button" onclick="deleteItem('deworms', ${d.id})" class="text-xs text-rose-700 font-bold hover:underline">刪除</button>
+                </div>
+            `).join('');
+        }
+
+        function renderVaccine() {
+            const box = document.getElementById('list-vaccine');
+            if (!appState.vaccines.length) {
+                box.innerHTML = '<p class="text-sm opacity-60 text-center py-4">尚無疫苗施打歷史紀錄。</p>';
+                return;
+            }
+            box.innerHTML = appState.vaccines.map(v => `
+                <div class="p-3.5 rounded-xl bg-black/5 border theme-border flex flex-wrap justify-between items-center gap-2 text-xs sm:text-sm">
+                    <div>
+                        <span class="font-bold theme-text-accent">${escapeHTML(v.vaccineName)}</span>
+                        <span class="ml-2">廠牌/備註：${escapeHTML(v.brand)}</span>
+                        <span class="ml-2">｜預定：${escapeHTML(v.planDate)}｜實際施打：<strong>${escapeHTML(v.actualDate)}</strong></span>
+                    </div>
+                    <button type="button" onclick="deleteItem('vaccines', ${v.id})" class="text-xs text-rose-700 font-bold hover:underline">刪除</button>
+                </div>
+            `).join('');
+        }
+
+        function renderClinic() {
+            const box = document.getElementById('list-clinic');
+            if (!appState.clinics.length) {
+                box.innerHTML = '<p class="text-sm opacity-60 text-center py-4">尚無診斷歷史紀錄。</p>';
+                return;
+            }
+            box.innerHTML = appState.clinics.map(c => `
+                <div class="p-4 rounded-2xl bg-black/5 border theme-border space-y-1 text-sm">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full btn-sub-imperial mr-2">${escapeHTML(c.date)}</span>
+                            <span class="font-bold">醫院：${escapeHTML(c.hospital)}</span>
+                        </div>
+                        <button type="button" onclick="deleteItem('clinics', ${c.id})" class="text-xs text-rose-700 font-bold hover:underline">刪除</button>
+                    </div>
+                    <div class="font-bold theme-text-accent">診斷：${escapeHTML(c.diagnosis)}</div>
+                    <div class="opacity-90">照護建議：${escapeHTML(c.advice)}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderSurgery() {
+            const box = document.getElementById('list-surgery');
+            if (!appState.surgeries.length) {
+                box.innerHTML = '<p class="text-sm opacity-60 text-center py-4">尚無手術歷史紀錄。</p>';
+                return;
+            }
+            box.innerHTML = appState.surgeries.map(s => `
+                <div class="p-4 rounded-2xl bg-black/5 border theme-border space-y-1 text-sm">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full btn-sub-imperial mr-2">${escapeHTML(s.date)}</span>
+                            <span class="font-bold">醫院：${escapeHTML(s.hospital)}</span>
+                        </div>
+                        <button type="button" onclick="deleteItem('surgeries', ${s.id})" class="text-xs text-rose-700 font-bold hover:underline">刪除</button>
+                    </div>
+                    <div class="font-bold theme-text-accent">診斷：${escapeHTML(s.diagnosis)}｜手術內容：${escapeHTML(s.content)}</div>
+                    <div class="opacity-90">照護建議：${escapeHTML(s.advice)}</div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 第七頁：AI微臣諫言 (整合六卷異常並檢索指定文獻) ====================
+        async function generateAiHealthReport() {
+            const keyInput = document.getElementById('gemini-api-key').value.trim();
+            const activeKey = keyInput || sessionApiKey;
+            if (!activeKey) {
+                showToast('請先於上方輸入您的 Google Gemini API Key 金鑰！', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('btn-generate-ai-report');
+            const container = document.getElementById('ai-report-container');
+            const output = document.getElementById('ai-report-output');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳ 微臣正彙整六卷起居史冊並查閱權威文獻...</span>';
+            container.classList.remove('hidden');
+            output.textContent = '微臣正逐一核對貓皇御容、御膳、龍體異常、過敏禁忌、驅蟲疫苗與診視報告，請稍候...';
+
+            // 彙整異常紀錄
+            const abnormalSummary = appState.health.map(r => {
+                const issues = getHealthAbnormalities(r);
+                return issues.length ? `${r.date}: ${issues.join('、')}` : null;
+            }).filter(Boolean);
+
+            const integratedData = {
+                貓皇御容: appState.profile || '尚未登錄',
+                近期御膳日誌: appState.diet.slice(0, 7),
+                龍體異常彙整: abnormalSummary.length ? abnormalSummary : '目前無數值異常',
+                近期龍體日誌: appState.health.slice(0, 7),
+                貓皇過敏禁忌: appState.allergies,
+                驅蟲與疫苗紀錄: { 驅蟲: appState.deworms.slice(0, 5), 疫苗: appState.vaccines.slice(0, 8) },
+                診視與手術報告: { 看診: appState.clinics.slice(0, 5), 手術: appState.surgeries.slice(0, 5) }
+            };
+
+            const systemPrompt = `你現在是「貓皇起居注」的忠誠太醫兼翰林微臣。請以典雅專業的繁體中文（稱呼飼主為「史官大人」，貓咪為「貓皇」），將史官大人填寫的六大卷宗資料進行全面整合：
+1. 首先條列出「一目了然的貓皇異常重點報告」（包含BCS/MCS體態肌肉評分、體溫/便便/尿量/呼吸心跳異常、過敏禁忌、飲水與進食落差、看診手術重點）。
+2. 針對上述異常狀況，務必優先檢索並依據以下指定專業網站的照護準則提出具體照護建議（並標註參考來源）：
+- WSAVA營養評估準則 (https://wsava.org/wp-content/uploads/2020/01/Global-Nutritional-Assesment-Guidelines-Chinese.pdf)
+- WSAVA貓咪疫苗指南 (https://wsava.org/wp-content/uploads/2024/05/Chinese-Ver-2024-Vaccination-Guideline-for-Dogs-Cats.pdf)
+- WSAVA疼痛識別評估和治療指南 (https://wsava.org/wp-content/uploads/2023/02/Reduced_Chinese_Simplified_2022%E5%B9%B4WSAVA%E7%96%BC%E7%97%9B%E8%AF%86%E5%88%AB%E3%80%81%E8%AF%84%E4%BC%B0%E5%92%8C%E6%B2%BB%E7%96%97%E6%8C%87%E5%8D%97.pdf)
+- 法國皇家 (https://www.royalcanin.com/tw/cats)
+- 獸醫Emily 新手養貓照護 (https://emilyntu.com/post/category/blog/cat-parenting-101/)
+- 獸醫Emily 中高齡貓咪照護 (https://emilyntu.com/post/category/blog/senior-cat-care/)
+- 台灣腎貓協會 (https://www.kdcat.org.tw/kdincats)`;
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(activeKey)}`;
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        contents: [{ parts: [{ text: `請根據以下貓皇起居注整合資料，生成異常重點報告與照護建議：\n${JSON.stringify(integratedData, null, 2)}` }] }],
+                        tools: [{ google_search: {} }]
+                    })
+                });
+
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error?.message || '金鑰驗證失敗或 API 呼叫受限');
+
+                const text = result?.candidates?.[0]?.content?.parts?.[0]?.text || '微臣未能生成報告，請確認資料後重試。';
+                output.textContent = text;
+                showToast('貓皇異常重點與照護諫言報告已生成！', 'success');
+            } catch (err) {
+                output.textContent = `⚠️ 啟奏失敗：${err.message}\n請確認您的 Google Gemini API Key 是否正確且仍有可用額度。`;
+                showToast('報告生成失敗，請檢查 API Key。', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>🏮 整合六卷起居資料・生成貓皇異常重點報告</span>';
+            }
+        }
+
+        // ==================== 自訂提示與互動視窗 ====================
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const style = type === 'error' ? 'bg-rose-800 text-white' : 'btn-imperial';
+            toast.className = `${style} px-4 py-3 rounded-2xl shadow-xl text-sm font-bold flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '🐾'}</span><span>${escapeHTML(msg)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function openConfirmModal(type) {
+            const modal = document.getElementById('custom-modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+            const actions = document.getElementById('modal-actions');
+
+            if (type === 'clearAllData') {
+                title.textContent = '⚠️ 確定要清除所有本機資料與金鑰嗎？';
+                body.textContent = '此動作將永久刪除儲存在此瀏覽器中的所有貓皇起居紀錄以及 Google Gemini API Key，且無法復原。';
+                actions.innerHTML = `
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border theme-border font-bold text-sm">取消</button>
+                    <button type="button" onclick="executeClearAllData()" class="bg-rose-700 hover:bg-rose-800 text-white px-4 py-2 rounded-xl font-bold text-sm">確定徹底清除</button>
+                `;
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function openPrivacyModal() {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = '📜 貓皇起居注｜隱私權政策';
+            document.getElementById('modal-body').textContent =
+                '1. 本網站所有貓皇紀錄均儲存於您個人瀏覽器之本機儲存空間（Local Storage），不經任何第三方中繼伺服器。\n2. 您可隨時自主決定是否明確「記住」或一鍵「清除」本機資料與 Google Gemini API Key。\n3. 僅在您進入「AI微臣諫言」並主動點擊生成報告時，才會使用您本人輸入之金鑰直接連線至 Google Gemini 伺服器。';
+            document.getElementById('modal-actions').innerHTML = `
+                <button type="button" onclick="closeModal()" class="btn-imperial px-5 py-2 rounded-xl font-bold text-sm">史官知悉</button>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function initScrollObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) e.target.classList.add('is-visible');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+        }
+    </script>
+</body>
+</html>
